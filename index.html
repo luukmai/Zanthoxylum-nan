@@ -284,6 +284,14 @@ th{font-family:Anuphan;font-weight:600;background:var(--panel)}
 .credits ul{margin:10px 0 14px;padding-left:1.2em;line-height:1.7}.credits a{color:#f1efe8}.credits p{opacity:.7;margin:0}
 
 @media(max-width:640px){.nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:4px}.nav::-webkit-scrollbar{display:none}.nav b{display:none}.nav a{padding:8px 12px;white-space:nowrap;font-size:14px;flex:none}.nav .lang{flex:none;order:-1}}
+
+.ch{scroll-margin-top:var(--navh,60px)}
+.pager{padding:5px;gap:4px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);background:rgba(10,26,18,.86);border:1px solid rgba(230,201,122,.25)}
+.pager span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:7.5em;max-width:12em;padding:0 6px;line-height:1.15}
+.pager span b{font:600 12px Inter,sans-serif;color:var(--gold);letter-spacing:.04em}
+.pager span i{font-style:normal;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pager button{transition:transform .15s,opacity .15s}.pager button:hover{transform:scale(1.07)}.pager button:active{transform:scale(.94)}.pager button:disabled{opacity:.35;cursor:default;transform:none}
+@media(max-width:520px){.pager span{min-width:5.5em;max-width:8em}}
 /* ===== polish layer ===== */
 .hero{background-color:#0a1a12}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,20,14,.9) 0%,rgba(8,20,14,.72) 34%,rgba(8,20,14,.12) 60%,rgba(8,20,14,.05) 70%,rgba(6,16,11,.85) 100%)}
@@ -994,9 +1002,14 @@ const setLang=l=>{lang=l;document.documentElement.lang=l;document.title=L('title
   try{localStorage.setItem('mk-lang',l)}catch(e){}drawAll();};
 $('#l-th').addEventListener('click',()=>setLang('th'));$('#l-en').addEventListener('click',()=>setLang('en'));
 
-let chaps=[],cur=0;const pn=$('#pn');const upd=()=>{pn.textContent=(cur+1)+' / '+chaps.length};
+let chaps=[],cur=0;const pn=$('#pn');const upd=()=>{const c=chaps[cur];const k=c&&c.querySelector('.kick');let t=k?k.textContent.replace(/^\s*\d+\s*·\s*/,'').trim():(lang==='en'?'Cover':'หน้าปก');pn.innerHTML=`<b>${cur+1}/${chaps.length}</b><i>${t}</i>`;pn.title=t;$('#pv').disabled=cur===0&&scrollY<8;};
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cur=chaps.indexOf(e.target);upd()}})},{rootMargin:'-45% 0px -50% 0px'});
-const go=d=>{const i=Math.max(0,Math.min(chaps.length-1,cur+d));chaps[i].scrollIntoView({behavior:'smooth'});cur=i;upd()};
+const showAll=el=>{if(!el)return;el.querySelectorAll('.rv').forEach(x=>x.classList.add('in'));el.querySelectorAll('.pre').forEach(x=>x.classList.remove('pre'));if(el.classList.contains('rv'))el.classList.add('in')};
+const navH=()=>($('.nav')?.offsetHeight||0);
+const go=d=>{const c=chaps[cur];if(c){const r=c.getBoundingClientRect(),vh=innerHeight,top=navH();
+   if(d>0&&r.bottom>vh+120){showAll(c);scrollBy({top:Math.min(r.bottom-vh+24,(vh-top)*.85),behavior:'smooth'});return}
+   if(d<0&&r.top<top-120){showAll(c);scrollBy({top:-Math.min(top-r.top,(vh-top)*.85),behavior:'smooth'});return}}
+  const i=Math.max(0,Math.min(chaps.length-1,cur+d));showAll(chaps[i]);chaps[i].scrollIntoView({behavior:'smooth'});cur=i;upd()};
 $('#pv').addEventListener('click',()=>go(-1));$('#nx').addEventListener('click',()=>go(1));
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,dialog'))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}});
 
@@ -1035,6 +1048,9 @@ const show=()=>{const h=location.hash.slice(1);const k=h==='academic'||h.startsW
 
 
 /* ===== polish: reveal, count-up, chart draw ===== */
+{const setNH=()=>document.documentElement.style.setProperty('--navh',(($('.nav')?.offsetHeight)||60)+'px');setNH();addEventListener('resize',setNH);
+ addEventListener('scroll',()=>{$('#pv').disabled=cur===0&&scrollY<8},{passive:true});
+}
 {const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const prog=document.createElement('div');prog.id='prog';document.body.append(prog);const nav=$('.nav');
  const onS=()=>{const h=document.documentElement,mx=h.scrollHeight-innerHeight;prog.style.transform=`scaleX(${mx>0?scrollY/mx:0})`;nav&&nav.classList.toggle('sc',scrollY>40)};addEventListener('scroll',onS,{passive:true});onS();
@@ -1052,10 +1068,10 @@ const show=()=>{const h=location.hash.slice(1);const k=h==='academic'||h.startsW
     if(t.classList.contains('rv'))t.classList.add('in');
     if(t.classList.contains('pre'))t.classList.remove('pre');
     if(t.matches('svg'))draw(t);
-    t.querySelectorAll&&t.querySelectorAll('b').forEach(count);if(t.matches('b'))count(t)}),{rootMargin:'0px 0px -10% 0px',threshold:.12});
+    t.querySelectorAll&&t.querySelectorAll('b').forEach(count);if(t.matches('b'))count(t)}),{rootMargin:'0px 0px -4% 0px',threshold:0});
   els.forEach(e=>io2.observe(e));bars.forEach(e=>io2.observe(e));['#tradefig','#tempfig'].forEach(q=>{const e=$(q);e&&io2.observe(e)});
   $$('.gapnum b,.askbig b,.bstats b,.sc b,.minis b').forEach(b=>io2.observe(b));
-  addEventListener('hashchange',()=>setTimeout(()=>{$$('main:not([hidden]) .rv').forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)e.classList.add('in')})},60));
+  addEventListener('hashchange',()=>setTimeout(()=>{$$('main:not([hidden]) .ch').forEach(c=>{const r=c.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){c.querySelectorAll('.rv').forEach(x=>x.classList.add('in'));c.querySelectorAll('.pre').forEach(x=>x.classList.remove('pre'))}})},60));
  }}
 addEventListener('hashchange',show);
 setLang(lang);show();
