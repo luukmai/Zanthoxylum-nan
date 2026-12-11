@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>มะแข่นเมืองน่าน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&family=Noto+Serif+Thai:wght@400;700;900&family=Sarabun:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE สารคดีที่ภูมิใจในบ้านเกิด แต่ส่งอาจารย์ได้: หน้า 1 เล่าเรื่องจบด้วยคำถาม หน้า 2 ตอบด้วยแผนวิจัย
+   IDEA รวม 4 สไตล์: นิตยสาร (เปิดเรื่อง), สไลด์ (ปุ่มเลื่อนทีละบท), โปสเตอร์วิชาการ (น่าน/หน้า 2), ภาพวาดพฤกษศาสตร์ (มะแขว่น)
+   PICTURE ภูเขาน่านยามเช้า, ลายเส้นกิ่งมะแขว่น, ภาพตัดภูเขา 3 ระดับความสูง, ภาพย่อ figure ของเปเปอร์
+   COLOUR ดำอมเขียว #0f1512 + ทอง #e9c46a (นิตยสาร); ขาว + เขียวป่า #17352a (โปสเตอร์); แดงผลมะแขว่น #c8342b
+   TYPE Noto Serif Thai 900 + Sarabun + Anuphan
+   LAYOUT บทละแถบเต็มกว้าง ปุ่มบทลอยมุมล่างขวา; มือถือเรียงลง */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#0b1612);--ink:light-dark(#16201b,#e8ece9);--soft:light-dark(#56635b,#a5b0a9);--panel:light-dark(#f1f3ec,#12231b);--line:light-dark(#dde3d6,#24382d);--forest:light-dark(#17352a,#8fc7a6);--berry:light-dark(#c8342b,#ff6a5c);--gold:#e6c97a;--golddk:light-dark(#8a6a1f,#e6c97a);--night:#0a1a12;--sea:light-dark(#2a6f97,#6fb3d9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Anuphan,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Crimson Text",Anuphan,sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,3.8vw,48px);font-weight:900}h3{font-size:22px;font-weight:700}
+p{margin:.6em 0;max-width:66ch}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.note{font-size:14px;color:var(--soft)}
+.kick{font-family:Inter,Anuphan,sans-serif;font-weight:600;font-size:15px;letter-spacing:.03em;color:var(--golddk);display:block;margin-bottom:10px}
+.dark{background:var(--night);color:#f1efe8}.dark p{color:#cfccc2}.dark .kick{color:var(--gold)}.dark .note{color:#a9a69c}
+svg text{font-family:Anuphan,sans-serif}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:12px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Anuphan;font-weight:600;background:var(--panel)}
+.tag{display:inline-block;font-family:Anuphan;font-size:13px;font-weight:600;background:var(--berry);color:#fff;border-radius:6px;padding:1px 8px;vertical-align:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--soft);margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--c)}
+[hidden]{display:none!important}
+#tip{position:fixed;left:0;top:0;z-index:60;pointer-events:none;background:var(--night);color:#f1efe8;font:14px/1.4 Anuphan,sans-serif;padding:6px 10px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.3);max-width:260px;opacity:0;transition:opacity .12s}
+#tip.on{opacity:1}
+#lens{position:fixed;left:0;top:0;z-index:55;background-repeat:no-repeat;pointer-events:none;opacity:0;transition:opacity .12s}
+#lens.on{opacity:1}
+[data-tip]{cursor:help}svg circle[data-tip]:hover{fill:rgba(128,128,128,.28)}.donut path:hover,.gdpbar i:hover,.fbar i:hover{filter:brightness(1.12)}.rain .m:hover i{filter:brightness(1.15)}
+.zoomable{cursor:zoom-in}
+.donutrow,.pc,.thland{position:relative}.pc:has(.zbtn) h4{padding-right:46px}
+.zbtn{position:absolute;top:6px;right:6px;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;line-height:1;cursor:zoom-in;opacity:.85}.zbtn.br{top:auto;bottom:6px}
+.zbtn:hover{opacity:1;background:var(--gold);color:var(--night)}.zbtn:focus-visible,.zoomable:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#lb{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(6,14,10,.95);color:#f1efe8}
+#lb::backdrop{background:rgba(0,0,0,.4)}#lb[open]{display:flex;flex-direction:column}
+.lbbar{display:flex;align-items:center;gap:6px;padding:8px max(2vw,12px);background:var(--night);font-family:Anuphan,sans-serif}
+#lbcap{margin-right:auto;font-size:14px;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbbar button{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#f1efe8;font-size:20px;cursor:pointer}
+.lbbar button:hover{background:var(--gold);color:var(--night)}.lbbar button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#lbpct{min-width:3.4em;text-align:center;font:14px Inter,sans-serif}
+.lbstage{flex:1;overflow:hidden;display:grid;place-items:center;touch-action:none;cursor:grab}
+#lbbox{transition:transform .15s}#lbbox.sv{padding:16px;border-radius:12px}
+#lbbox img{display:block;max-width:92vw;max-height:calc(100dvh - 100px);width:auto;height:auto}
+#lbbox svg{display:block;height:auto}
+@media(max-width:520px){#lbcap{display:none}.lbbar{justify-content:center}}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-weight:600;color:var(--soft)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:var(--night);color:#f1efe8;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px max(5vw,16px);font-family:Anuphan}
+.nav b{font-family:Anuphan,sans-serif;font-size:19px;margin-right:auto}
+.nav a{color:#f1efe8;text-decoration:none;padding:9px 16px;border-radius:999px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.nav a[aria-current=page]{background:var(--gold);color:var(--night)}
+.nav a:focus-visible,.lang button:focus-visible,.pager button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.lang{display:inline-flex;border:2px solid var(--gold);border-radius:999px;padding:2px;gap:2px}
+.lang button{font:600 15px Anuphan,sans-serif;color:#f1efe8;background:none;border:0;border-radius:999px;min-height:40px;min-width:52px;padding:0 12px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--gold);color:var(--night)}
+.pager{position:fixed;right:max(2vw,12px);bottom:max(2vw,12px);z-index:20;display:flex;align-items:center;gap:6px;background:var(--night);color:#f1efe8;border-radius:999px;padding:5px;box-shadow:0 6px 20px rgba(0,0,0,.25);font-family:Anuphan}
+.pager button{width:44px;height:44px;border-radius:50%;border:0;background:var(--gold);color:var(--night);font-size:22px;line-height:1;cursor:pointer}
+.pager span{min-width:4.5em;text-align:center;font-size:14px}
+</style>
+<nav class="nav">
+  <b data-en="Makwhaen · Nan">มะแข่น · น่าน</b>
+  <a href="#home" id="t-home" data-en="Page 1 · The question">หน้า 1 · ที่มาของคำถาม</a>
+  <a href="#academic" id="t-academic" data-en="Page 2 · Research plan">หน้า 2 · แผนงานวิจัย</a>
+  <a href="#budget" id="t-budget" data-en="Page 3 · Budget">หน้า 3 · งบประมาณ</a>
+  <div class="lang" role="group" aria-label="ภาษา / Language"><button type="button" id="l-th" aria-pressed="true">ไทย</button><button type="button" id="l-en" aria-pressed="false">EN</button></div>
+</nav>
+<dialog id="lb" aria-label="ดูภาพขยาย"><div class="lbbar"><span id="lbcap"></span><button type="button" data-z="out" aria-label="ซูมออก" title="ซูมออก">−</button><span id="lbpct">100%</span><button type="button" data-z="in" aria-label="ซูมเข้า" title="ซูมเข้า">+</button><button type="button" data-z="fit" aria-label="พอดีจอ" title="พอดีจอ">⤢</button><button type="button" data-z="rot" aria-label="หมุน" title="หมุน">⟳</button><button type="button" data-z="x" aria-label="ปิด" title="ปิด">✕</button></div><div class="lbstage" id="lbstage"><div id="lbbox"></div></div></dialog>
+<div class="pager" aria-label="เลื่อนทีละบท"><button type="button" id="pv" aria-label="บทก่อนหน้า">‹</button><span id="pn">1 / 1</span><button type="button" id="nx" aria-label="บทถัดไป">›</button></div>
+
+<!-- ================= PAGE 1: story 1–7 ================= -->
+<main id="home">
+<style>
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:clamp(72px,9vw,120px) max(5vw,16px) clamp(56px,6vw,80px);color:#fff;overflow:hidden;background:linear-gradient(180deg,rgba(8,20,14,.9) 0%,rgba(8,20,14,.72) 34%,rgba(8,20,14,.12) 60%,rgba(8,20,14,.05) 70%,rgba(6,16,11,.85) 100%),url(img/nan-mist.jpg) center top/cover no-repeat,#0a1a12}
+.hero .ht{max-width:1500px}
+.hk{display:block;font-family:Inter,Anuphan,sans-serif;font-size:clamp(12px,1.1vw,15px);font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.hk::after{content:'';display:block;width:72px;height:3px;background:var(--gold);margin:22px 0 28px}
+.hero .ttl{font-family:"Crimson Text",Anuphan,sans-serif;font-weight:600;font-size:clamp(34px,4.4vw,74px);line-height:1.08;max-width:22em;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero .ttl i{font-weight:400;color:#f3e3b0}
+.hero .sub{font-size:clamp(17px,1.5vw,21px);color:#e4e7e0;max-width:52ch;margin-top:18px}
+.hw{font-family:Inter,Anuphan,sans-serif;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.ppl{display:flex;flex-wrap:wrap;gap:14px clamp(28px,4vw,70px);font-size:clamp(16px,1.3vw,22px)}
+.ppl span{display:block;color:var(--gold);font-weight:500;font-size:.85em}
+.ppl b{font-weight:600}
+.hw .aff{font-size:clamp(13px,1vw,16px);opacity:.85;margin-top:14px}
+.hw sup{font-size:.6em}
+.credit{position:absolute;right:max(2vw,12px);bottom:10px;font:12px Inter,sans-serif;color:rgba(255,255,255,.75);text-decoration:none}
+.credit:hover{color:#fff;text-decoration:underline}
+.chap{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chap a{font-family:Anuphan;font-size:14px;color:#f3f1ea;text-decoration:none;border:1px solid rgba(243,241,234,.4);border-radius:999px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center}
+.chap a:hover{background:rgba(243,241,234,.12)}
+.big{font-family:Anuphan,sans-serif;font-weight:900;font-size:clamp(64px,9vw,128px);line-height:.95;color:var(--gold)}
+.big small{display:block;font-family:Anuphan;font-weight:400;font-size:17px;line-height:1.5;color:#cfccc2;margin-top:12px;max-width:34ch}
+.bars{display:grid;gap:12px;margin-top:18px}
+.bar{display:grid;grid-template-columns:6em minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.bar .tr{height:30px;border-radius:6px;overflow:hidden;display:flex;background:rgba(255,255,255,.08)}
+.bar .tr span{display:flex;align-items:center;padding:0 10px;white-space:nowrap;font-size:14px;font-weight:600;color:#0f1512}
+.factors{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:24px}
+.factors div{border-top:2px solid var(--gold);padding-top:12px}
+.factors svg{width:44px;height:44px;display:block;margin-bottom:6px}
+.factors b{font-family:Anuphan;color:#f1efe8;display:block}
+.factors span{font-size:15px;color:#cfccc2}
+.poster{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.pc{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.pc h4{font-family:Anuphan;font-size:15px;font-weight:600;color:var(--forest);margin-bottom:6px}
+.pc .n{font-family:Anuphan,sans-serif;font-weight:900;font-size:clamp(26px,2.8vw,36px);line-height:1.05;color:var(--berry);white-space:nowrap}
+.w2{grid-column:span 2}
+.rain{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:190px;margin-top:10px;border-bottom:1px solid var(--line)}
+.rain .m{display:flex;gap:2px;align-items:end;height:100%}
+.rain .m i{flex:1;border-radius:3px 3px 0 0}
+.rain .m i:first-child{background:var(--sea)}.rain .m i:last-child{background:var(--berry)}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;font-size:13px;color:var(--soft);text-align:center;margin-top:4px}
+.bot{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.bot svg{width:100%;height:auto;max-height:540px}
+.lat{font-family:Anuphan,sans-serif;font-style:italic;color:var(--soft);font-size:18px}
+.bot h2{font-weight:400;font-size:clamp(44px,6vw,80px);letter-spacing:-.02em}
+.bot dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 20px;margin:18px 0 0}
+.bot dt{font-family:Anuphan;color:var(--berry);font-weight:600;white-space:nowrap}.bot dd{margin:0;color:var(--soft)}
+.rule{border:0;border-top:1px solid var(--ink);width:56px;margin:22px 0}
+.ladder{display:grid;margin-top:12px;border-top:1px solid var(--ink)}
+.ladder div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line)}
+.ladder strong{font-family:Anuphan,sans-serif;font-size:21px;white-space:nowrap}
+.ladder div:last-child strong,.ladder div:last-child span{color:var(--berry)}
+.gap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.gap div{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.gap b{font-family:Anuphan;display:block;margin-bottom:4px}
+.gap div.miss{border:2px dashed var(--berry)}
+.gap div.miss b{color:var(--berry)}
+.qband{background:var(--night);color:#f1efe8;text-align:left}
+.qmark{font-family:Anuphan,sans-serif;font-weight:900;font-size:clamp(120px,18vw,240px);line-height:.8;color:var(--gold)}
+#s-q .two{grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr)}
+#s-q .qmark{text-align:center;font-size:clamp(140px,22vw,320px)}
+@media(max-width:760px){#s-q .two{grid-template-columns:minmax(0,1fr)}#s-q .qmark{text-align:left;font-size:clamp(100px,30vw,160px)}}
+.qs{display:grid;gap:18px;margin-top:10px}
+.qs div{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:14px;align-items:start;border-bottom:1px solid #2a3630;padding-bottom:16px}
+.qs i{font-style:normal;font-family:Anuphan,sans-serif;font-weight:900;font-size:30px;color:var(--gold);line-height:1}
+.qs b{font-family:Anuphan,sans-serif;font-size:clamp(20px,2.2vw,26px);line-height:1.3;color:#f1efe8;display:block}
+.hyp{margin-top:22px;border-left:3px solid var(--berry);padding:6px 0 6px 16px;color:#cfccc2}
+.cta{display:inline-flex;align-items:center;margin-top:24px;background:var(--gold);color:var(--night);text-decoration:none;font-family:Anuphan;font-weight:700;padding:12px 22px;border-radius:999px;min-height:44px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11em),1fr));gap:12px;margin-top:14px}
+.team div{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}
+.team em{font-style:normal;color:var(--soft);font-size:15px}
+@media(max-width:900px){.poster{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.factors{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}.bot{grid-template-columns:minmax(0,1fr)}.bot svg{max-height:360px}.gap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.poster,.factors{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.w2{grid-column:span 2}.bar{grid-template-columns:minmax(0,1fr)}.months span:nth-child(even){visibility:hidden}}
+
+.tradewrap{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:28px;align-items:center;margin-top:22px}
+.gapnum{border-left:3px solid var(--gold);padding-left:20px}.gapnum span{display:block;color:#cfccc2}
+.gapnum b{display:block;font-family:"Crimson Text",serif;font-size:clamp(64px,7vw,96px);line-height:1;color:var(--gold)}.gapnum em{font-style:normal;color:#f1efe8}
+.thgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr);gap:18px;margin-top:24px;align-items:stretch}
+.thmap{position:relative;min-height:420px;grid-row:span 2;border-radius:16px;background:#0a1a12;overflow:hidden}
+.thmap .sat{position:absolute;right:5%;top:5%;height:90%;width:auto;border-radius:8px}
+.thmap .globe{position:absolute;left:-16%;top:-10%;width:64%;z-index:2;filter:drop-shadow(0 8px 18px rgba(0,0,0,.5))}
+.thland,.sc{border:1px solid var(--line);border-radius:16px;background:var(--bg);padding:18px}
+.geo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0 0 10px}.geo dt{font-family:Inter,Anuphan,sans-serif;font-weight:600;color:var(--golddk)}.geo dd{margin:0}
+.donutrow{display:flex;gap:16px;align-items:center}.donut{width:46%;flex:none}
+.lgd{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.5}.lgd li{display:flex;gap:8px;align-items:baseline}.lgd i{width:10px;height:10px;border-radius:2px;flex:none;display:inline-block}.lgd b{margin-left:auto;font-weight:600}
+.thstat{display:grid;gap:12px}.gdpw{grid-column:2/4}
+@media(max-width:900px){.thmap{grid-row:auto}.gdpw{grid-column:auto}}
+.sc span{display:block;color:var(--soft)}.sc b{font-family:"Crimson Text",serif;font-size:clamp(48px,5vw,72px);line-height:1;color:var(--forest)}
+.gdpbar{display:flex;height:40px;border-radius:6px;overflow:hidden;margin:8px 0 4px}.gdpbar i{font-style:normal;font-size:13px;font-weight:600;color:#14211a;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
+.lead{font-size:clamp(18px,1.6vw,21px);max-width:70ch;margin-top:22px}
+.nangrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);margin-top:16px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0 0 16px}.kv dt{font-weight:600;color:var(--golddk)}.kv dd{margin:0}
+.kv.dk{margin-top:22px}.kv.dk dt{color:var(--gold)}.kv.dk dd{color:#e4e7e0}
+.fbar{display:flex;border-radius:999px;overflow:hidden;font-size:13.5px;font-weight:600}.fbar i{font-style:normal;padding:8px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#3b302e;color:#fff}
+.fbar i+i{background:#5a4a46}.fbar.sub{margin-top:6px}.fbar.sub i{background:#4f7a4c}.fbar.sub i+i{background:#d9bd85;color:#2b2414}
+.minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.minis div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel)}.minis span{display:block;font-size:14px;color:var(--soft)}
+.minis b{font-family:"Crimson Text",Anuphan,sans-serif;font-size:32px;line-height:1.1;color:var(--forest)}.minis div:last-child em{display:block;margin:0}.minis em{font-style:normal;font-size:14px;color:var(--soft);margin-left:4px}
+.nanmap{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1fr);gap:14px;align-items:start}
+.nanmap .loc{width:100%;border-radius:10px;border:1px solid var(--line)}.nanmap .sat{width:100%;grid-row:span 2}
+.callouts{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}.callouts b{display:inline-block;background:#8b2e1f;color:#fff;padding:2px 8px;border-radius:4px;font-family:Anuphan;font-weight:600;font-size:14px}.callouts span{display:block;margin-top:4px}
+.mapfig{margin:0}.mapfig img{width:100%;border-radius:14px;display:block}
+.spp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.spp figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.spp img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.spp figcaption{padding:10px 14px 14px;line-height:1.4}.spp b{display:block;font-family:Anuphan,sans-serif;font-size:21px}.spp i{display:inline;font-family:"Crimson Text",serif;font-size:17px;color:var(--soft)}
+.spp figcaption span{display:table;margin-top:6px;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:0 10px;color:var(--soft)}
+.spp .on{border:2px solid var(--gold);box-shadow:0 8px 24px rgba(0,0,0,.12)}.spp .on b{color:var(--golddk)}
+.ours{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(20px,4vw,48px);margin-top:clamp(28px,4vw,52px);align-items:center}
+.ourh{font-size:clamp(30px,3.4vw,44px);margin-top:10px}
+.morph{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:16px 0 0}.morph dt{font-family:Anuphan;font-weight:600;color:var(--golddk);white-space:nowrap}.morph dd{margin:0}
+.strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.strip figure{margin:0;position:relative}
+.strip img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;display:block}
+.strip figcaption{position:absolute;left:8px;bottom:8px;background:rgba(10,26,18,.8);color:#fff;font-size:13px;padding:2px 10px;border-radius:999px}
+.bot2 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 20px;margin:12px 0 0}.bot2 dt{font-family:Anuphan;color:var(--golddk);font-weight:600;white-space:nowrap}.bot2 dd{margin:0;color:var(--soft)}
+.fh{font-size:19px;margin:18px 0 10px}
+.factors.lightf{grid-template-columns:repeat(6,minmax(0,1fr));background:var(--night);border-radius:16px;padding:18px;margin-bottom:20px}
+@media(max-width:900px){.tradewrap,.thgrid,.nangrid,.ours{grid-template-columns:minmax(0,1fr)}.spp{grid-template-columns:repeat(2,minmax(0,1fr))}.thmap{min-height:360px}}
+@media(max-width:520px){.nanmap .sat{grid-row:span 1}.callouts{grid-column:1/-1}.poster.cl{grid-template-columns:minmax(0,1fr)!important}.donutrow{flex-direction:column;align-items:stretch}.donut{width:60%;margin:auto}.minis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+.envchk{margin-top:16px;border:1px solid var(--line);border-radius:16px;background:var(--bg);padding:8px clamp(14px,2vw,22px) 14px}
+.envhd{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-family:Anuphan;font-weight:600}
+.envhd em{font-style:normal;font-family:Inter,sans-serif;color:var(--golddk)}
+.envchk ul{list-style:none;margin:0;padding:0}
+.envchk li{border-bottom:1px solid var(--line)}
+.envchk label{display:grid;grid-template-columns:28px minmax(0,12em) minmax(0,1fr);gap:14px;align-items:center;padding:12px 4px;cursor:pointer}
+.envchk input{position:absolute;opacity:0;pointer-events:none}
+.envchk .bx{width:24px;height:24px;border:2px solid var(--soft);border-radius:6px;display:grid;place-items:center;transition:.15s}
+.envchk input:checked+.bx{background:var(--forest);border-color:var(--forest)}
+.envchk input:checked+.bx::after{content:"";width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.envchk input:focus-visible+.bx{outline:3px solid var(--gold);outline-offset:2px}
+.envchk label:hover{background:var(--panel)}
+.envchk input:not(:checked)~b,.envchk input:not(:checked)~.dd{opacity:.7}
+.envchk .dd{color:var(--soft)}
+@media(max-width:600px){.envchk label{grid-template-columns:28px minmax(0,1fr)}.envchk .dd{grid-column:2}}
+
+.sppkey{margin-top:18px;padding:12px 16px;border-left:3px solid var(--gold);background:var(--panel);border-radius:0 10px 10px 0;max-width:70ch}
+.grp{font-family:Inter,Anuphan,sans-serif;font-size:15px;font-weight:600;letter-spacing:.04em;color:var(--golddk);margin:22px 0 10px}
+.spp2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.spp2 figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.spp2 .pv{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:stretch}
+.spp2 .pv img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.spp2 .pv img.wbg{object-fit:contain;background:#fff}
+.spp2 .inflo{width:100%;height:100%;padding:10px;background:var(--panel);color:var(--ink);box-sizing:border-box}
+.spp2 figcaption{padding:10px 14px 14px;line-height:1.4}.spp2 b{display:block;font-family:Anuphan,sans-serif;font-size:21px}
+.spp2 i{font-family:"Crimson Text",serif;font-size:17px;color:var(--soft)}
+.spp2 figcaption span{display:table;margin-top:6px;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:0 10px;color:var(--soft)}
+.spp2 .on{border:2px solid var(--gold);box-shadow:0 8px 24px rgba(0,0,0,.12)}.spp2 .on b{color:var(--golddk)}
+@media(max-width:760px){.spp2{grid-template-columns:minmax(0,1fr)}}
+
+.qty{width:100%;border-collapse:collapse;font-size:16px;margin-top:6px}.qty td{padding:7px 4px;border-bottom:1px solid var(--line)}.qty td:nth-child(2){color:var(--soft);text-align:center}.qty td:last-child{text-align:right}.qty .tot td{border-bottom:0;border-top:2px solid var(--ink)}.qty .tot b{color:var(--golddk);font-size:19px}
+.steps{margin:6px 0 0;padding-left:1.3em;font-size:15.5px}.steps li{margin:3px 0}
+.tags{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px}.tags li{font-size:14px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:2px 11px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.flow span{position:relative;background:var(--night);color:#f1efe8;font-size:14px;font-weight:600;padding:6px 14px 6px 12px;border-radius:999px}
+.flow span:not(:last-child)::after{content:"→";margin-left:10px;color:var(--gold)}
+.formula{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--panel);font:14px/1.7 Inter,monospace}
+.refs{margin-top:22px;border:1px solid var(--line);border-radius:14px;padding:12px 18px;background:var(--bg)}.refs summary{cursor:pointer;font-family:Anuphan;font-weight:600}
+.refs ol{font-size:14.5px;line-height:1.6;padding-left:1.3em}.refs li{margin:8px 0}.refs a{color:var(--golddk);word-break:break-all}
+
+.fth{font-family:Anuphan,sans-serif;font-size:15px;margin:16px 0 6px;color:var(--golddk)}
+.ftab{width:100%;border-collapse:collapse;font-size:14.5px}.ftab th{text-align:left;font-weight:600;font-size:13px;color:var(--soft);padding:5px 6px;border-bottom:2px solid var(--line)}
+.ftab td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}.ftab td:not(:first-child){text-align:center;white-space:nowrap}.ftab th:not(:first-child){text-align:center}.ftab small{color:var(--soft)}
+
+.doe{background:var(--bg)}.doeg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);margin-top:6px}
+.ftab.runs td,.ftab.runs th{padding:5px 6px}.ftab.runs td:first-child{color:var(--soft);text-align:center;width:3em}.ftab.runs tr.ctr td{background:color-mix(in srgb,var(--gold) 16%,transparent)}
+.sumruns{display:flex;gap:12px;align-items:center;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--night);color:#e4e7e0}.sumruns b{font-family:"Crimson Text",serif;font-size:44px;line-height:1;color:var(--gold)}
+.gloss{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 0}.gloss div{border-top:2px solid var(--gold);padding-top:8px}
+.gloss dt{font-weight:600;font-size:15px}.gloss dd{margin:4px 0 0;font-size:14.5px;color:var(--soft);line-height:1.55}
+@media(max-width:900px){.doeg{grid-template-columns:minmax(0,1fr)}.gloss{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:560px){.gloss{grid-template-columns:minmax(0,1fr)}}
+
+.bstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.bstats div{border-top:3px solid rgba(230,201,122,.5);padding-top:12px}.bstats .hl{border-top-color:var(--gold)}
+.bstats span{display:block;color:#cfccc2;font-size:15px}.bstats b{display:block;font-family:"Crimson Text",serif;font-size:clamp(34px,4vw,56px);line-height:1.05;color:#f1efe8}.bstats .hl b{color:var(--gold)}.bstats em{font-style:normal;color:#cfccc2;font-size:14px}
+.bwarn{margin-top:20px;display:inline-block;background:rgba(200,52,43,.18);border:1px solid rgba(200,52,43,.6);color:#f6d7d2;padding:6px 14px;border-radius:999px;font-weight:600}
+.btab{width:100%;border-collapse:collapse;font-size:16px}.btab th{text-align:left;font-size:13px;color:var(--soft);font-weight:600;padding:6px 8px;border-bottom:2px solid var(--line)}
+.btab td{padding:10px 8px;border-bottom:1px solid var(--line)}.btab td:last-child,.btab th:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.btab .tot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0}.btab.sm{font-size:15px}.btab.sm td{padding:7px 6px}
+.btab.dk td{border-color:rgba(255,255,255,.15);color:#e4e7e0}.btab.dk .tot td{border-top-color:#f1efe8;color:var(--gold);font-size:19px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;vertical-align:baseline}
+.spent{height:26px;border-radius:999px;background:color-mix(in srgb,var(--forest) 18%,transparent);overflow:hidden;margin-top:18px}.spent i{display:block;height:100%;background:var(--forest)}
+.spentl{display:flex;justify-content:space-between;font-size:14px;margin-top:6px;color:var(--soft)}
+.bbar{display:flex;height:34px;border-radius:8px;overflow:hidden;margin-top:18px;gap:2px}
+.askbig{text-align:center}.askbig span{display:block;color:#cfccc2}.askbig b{display:block;font-family:"Crimson Text",serif;font-size:clamp(80px,11vw,150px);line-height:1;color:var(--gold)}.askbig em{font-style:normal;color:#e4e7e0}
+.nolist{list-style:none;padding:0;margin:14px 0 0}.nolist li{padding:10px 0 10px 32px;border-bottom:1px solid var(--line);position:relative;font-size:17px}.nolist li::before{content:"✕";position:absolute;left:4px;color:var(--berry);font-weight:700}
+.foodcalc{background:var(--bg)}.fcrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+.fcrow label span{display:block;font-size:13px;color:var(--soft)}.fcrow input{width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+.fcrow input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.fcout{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.fcout div{padding:10px 12px;border-radius:12px;background:var(--panel)}.fcout .hl{background:var(--night);color:#f1efe8}
+.fcout span{display:block;font-size:13px;opacity:.8}.fcout b{font-family:"Crimson Text",serif;font-size:34px;line-height:1.1}.fcout .hl b{color:var(--gold)}
+@media(max-width:700px){.bstats{grid-template-columns:minmax(0,1fr)}.fcrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}}
+
+.credits{background:var(--night);color:#cfccc2;padding:36px 0 90px;font-size:14px}.credits b{color:var(--gold);font-family:Anuphan,sans-serif}
+.credits ul{margin:10px 0 14px;padding-left:1.2em;line-height:1.7}.credits a{color:#f1efe8}.credits p{opacity:.7;margin:0}
+</style>
+
+<section class="hero ch" id="s-top">
+  <div class="ht">
+    <span class="hk">Research Progress II · Mahidol University</span>
+    <h1 class="ttl">Environmental and Elevational Variation in Aroma and Phytochemical Profiles of Makwhaen <i>(Zanthoxylum myriacanthum)</i> Fruits in Nan, Thailand</h1>
+    <p class="sub" data-en="The same fruit, on different mountains, may not smell the same. This page builds up to our research question.">มะแข่นผลเดียวกัน แต่อยู่บนภูเขาคนละระดับ อาจหอมไม่เหมือนกัน หน้านี้จะพาไปถึงคำถามวิจัยของเรา</p>
+    <div class="chap"><a href="#s-problem" data-en="1 The problem">1 ปัญหา</a><a href="#s-thai" data-en="2 Thailand">2 จุดแข็งของไทย</a><a href="#s-nan" data-en="3 Why Nan">3 ทำไมน่าน</a><a href="#s-phufa" data-en="4 Study area">4 พื้นที่ศึกษา</a><a href="#s-plant" data-en="5 The plant">5 รู้จักพืช</a><a href="#s-gap" data-en="6 The gap">6 ช่องว่าง</a><a href="#s-q" data-en="7 The question">7 คำถาม</a></div>
+  </div>
+  <div class="hw">
+    <div class="ppl">
+      <div><span>Presented by</span><b>Siriprapha Paenkaew<sup>1</sup></b></div>
+      <div><span>Research advisor</span>Wisuwat Songnuan<sup>1*</sup></div>
+      <div><span>Co-advisor</span>Sutthichai Boonprasop<sup>2</sup></div>
+    </div>
+    <div class="aff"><sup>1</sup>Department of Plant Science, <sup>2</sup>Department of Biotechnology, Faculty of Science, Mahidol University</div>
+  </div>
+  <a class="credit" href="https://travel.trueid.net/detail/aqP4e528vNd" target="_blank" rel="noopener">Photo: TrueID Travel ↗</a>
+</section>
+
+
+<section class="band dark ch" id="s-problem">
+  <div class="wrap">
+    <span class="kick" data-en="1 · The problem">1 · ปัญหา</span>
+    <h2 data-en="Thailand imports far more herbal extract than it exports">ไทยนำเข้าสารสกัดจากพืช มากกว่าส่งออกหลายเท่า</h2>
+    <div class="tradewrap">
+      <div class="fig" style="min-height:clamp(320px,38vw,460px)"><svg id="tradefig" aria-label="มูลค่านำเข้าและส่งออกสารสกัดจากพืช HS 1302"></svg></div>
+      <div class="gapnum"><span data-en="Gap in 2025">ส่วนต่าง ปี 2568</span><b>118.8</b><em data-en="million USD">ล้านดอลลาร์สหรัฐ</em><span class="note" data-en="Import 133.64 vs export 14.8">นำเข้า 133.64 · ส่งออก 14.8</span></div>
+    </div>
+    <p class="note" data-en="Import and export value of herbal extracts (HS 1302) in Thailand, million USD, 2016–2025">มูลค่านำเข้าและส่งออกสารสกัดจากพืช (HS Code 1302) ของไทย ล้านดอลลาร์สหรัฐ ปี 2559–2568</p>
+  </div>
+</section>
+
+<section class="band ch" id="s-thai" style="background:var(--panel)">
+  <div class="wrap">
+    <span class="kick" data-en="2 · Thailand's advantage">2 · จุดแข็งของไทย</span>
+    <h2 data-en="Thailand has the land, yet farming earns little">ไทยมีพื้นที่ทำเกษตรได้เปรียบ แต่ภาคเกษตรยังสร้างมูลค่าได้น้อย</h2>
+    <div class="thgrid">
+      <div class="thmap">
+        <img class="globe" src="img/globe.png" alt="ลูกโลกแสดงตำแหน่งประเทศไทย">
+        <img class="sat" src="img/thai-sat.jpg" alt="ภาพถ่ายดาวเทียมประเทศไทย">
+      </div>
+      <div class="thland">
+        <dl class="geo"><dt>Geography</dt><dd data-en="Mountains · plains · coastlines">ภูเขา · ที่ราบ · ชายฝั่ง</dd><dt>Climate</dt><dd data-en="Tropical">เขตร้อน</dd></dl>
+        <div class="donutrow"><svg viewBox="0 0 120 120" class="donut" id="landdonut" aria-label="สัดส่วนการใช้ที่ดินของไทย"></svg>
+          <ul class="lgd" id="landlgd"></ul></div>
+        <p class="note" data-en="Land use in Thailand (%)">สัดส่วนการใช้ที่ดินของไทย (%)</p>
+      </div>
+      <div class="thstat">
+        <div class="sc"><span data-en="Thai workers in farming">แรงงานไทยอยู่ภาคเกษตร</span><b>30%</b></div>
+        <div class="sc"><span data-en="Farming's share of GDP (2025)">ภาคเกษตรสร้าง GDP (ปี 2568)</span><b>8.7%</b></div>
+      </div>
+        <div class="sc gdpw"><span data-en="GDP by sector">GDP แยกตามภาค</span>
+          <div class="gdpbar"><i style="flex:60.2;background:#9cc9df" data-en="Services 60.2%">บริการ 60.2%</i><i style="flex:31.1;background:#bba66d" data-en="Industry 31.1%">อุตสาหกรรม 31.1%</i><i style="flex:8.7;background:#b5d334" data-tt="เกษตร 8.7%" data-te="Agriculture 8.7%"></i></div>
+          <span class="note" data-en="Services 60.2% · Industry 31.1% · Agriculture 8.7% (green)">บริการ 60.2% · อุตสาหกรรม 31.1% · เกษตร 8.7% (สีเขียว)</span></div>
+    </div>
+    <p class="lead" data-en="<b>If extraction were developed and farmers supported,</b> crops like makwhaen could be sold as extracts of known quality instead of raw fruit."><b>ถ้าพัฒนาการสกัดและช่วยเหลือเกษตรกร</b> พืชอย่างมะแข่นจะขายเป็นสารสกัดที่รู้คุณภาพได้ แทนการขายผลดิบ</p>
+    <p class="note" data-en="Sources: World Bank, World Development Indicators (WDI), 2026; group slides">ที่มา: World Bank, World Development Indicators (WDI), 2026; สไลด์ของกลุ่ม</p>
+  </div>
+</section>
+
+<section class="band ch" id="s-nan">
+  <div class="wrap">
+    <span class="kick" data-en="3 · Why Nan">3 · ทำไมต้องน่าน</span>
+    <h2>Nan, Thailand</h2>
+    <div class="nangrid">
+      <div class="nanfacts">
+        <dl class="kv"><dt data-en="Area">พื้นที่</dt><dd data-en="7,170,045 rai">7,170,045 ไร่</dd><dt data-en="Terrain">ภูมิประเทศ</dt><dd data-en="A basin ringed by mountains">แอ่งที่ราบล้อมรอบด้วยภูเขา</dd></dl>
+        <div class="forest">
+          <div class="fbar"><i style="flex:83.2" data-en="Legal forest 83.20%">ป่าตามกฎหมาย 83.20%</i><i style="flex:16.8" data-en="Non-forest 16.80%">นอกเขตป่า 16.80%</i></div>
+          <div class="fbar sub"><i style="flex:44.91" data-en="National reserve 44.91%">ป่าสงวนแห่งชาติ 44.91%</i><i style="flex:38.29" data-en="Conservation 38.29%">ป่าอนุรักษ์ 38.29%</i><i style="flex:16.8;background:transparent"></i></div>
+          <span class="note" data-en="= 5.97 million rai of forest">= 5.97 ล้านไร่</span>
+        </div>
+        <p data-en="<b>Climate: tropical savanna.</b> Hot days from strong sun; cool nights as mountain air flows down into the valleys."><b>ภูมิอากาศ: ทุ่งหญ้าเมืองร้อน</b> กลางวันร้อนจัดจากแสงแดด กลางคืนเย็นจากลมภูเขาพัดลงหุบเขา</p>
+        <div class="minis">
+          <div><span data-en="Annual rainfall">ฝนรายปี</span><b>1,462</b><em data-en="mm/year">มม./ปี</em></div>
+          <div><span data-en="Temperature">อุณหภูมิ</span><b>~26</b><em>°C</em></div>
+          <div><span data-en="Relative humidity">ความชื้นสัมพัทธ์</span><b>77.8</b><em>%</em></div>
+          <div><span data-en="Soil">ดิน</span><b style="font-size:24px" data-en="Acidic">ดินกรด</b><em data-en="low–fairly low fertility">อุดมสมบูรณ์ต่ำ–ค่อนข้างต่ำ</em></div>
+        </div>
+      </div>
+      <div class="nanmap">
+        <img class="loc" src="img/nan-locator.png" alt="ตำแหน่งจังหวัดน่านในประเทศไทย">
+        <img class="sat" src="img/nan-sat.png" alt="ภาพถ่ายดาวเทียมจังหวัดน่าน">
+        <ul class="callouts">
+          <li><b data-en="The province's backbone">เขา/สันหลังของจังหวัด</b><span data-en="Granite ranges: Luang Prabang and Phi Pan Nam">ทิวเขาหินแกรนิต: ทิวเขาหลวงพระบาง และทิวเขาผีปันน้ำ</span></li>
+          <li><b data-en="Highest peak">ยอดเขาสูงที่สุดในน่าน</b><span data-en="Doi Phu Kha, 1,980 m a.s.l.">ดอยภูคา สูง 1,980 m a.s.l.</span></li>
+          <li><b data-en="Natural water source">แหล่งน้ำธรรมชาติ</b><span data-en="Headwaters of the Nan, Sa, Wa, Pua and Kon rivers">ต้นลุ่มน้ำน่าน สา ว้า ปัว และกอน</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="poster cl" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div class="pc"><h4 data-en="Mean monthly rainfall (mm): mountain vs town">ฝนเฉลี่ยรายเดือน (มม.) บนภูเขา เทียบ ในเมือง</h4>
+        <div class="rain" id="rain"></div><div class="months" id="months"></div>
+        <div class="legend"><span style="--c:var(--sea)" data-en="Nan town (TMD 48331)">เมืองน่าน (สถานี 48331)</span><span style="--c:var(--berry)" data-en="Bo Kluea (TMD/HII)">บ่อเกลือ (กรมอุตุฯ/สสน.)</span></div></div>
+      <div class="pc"><h4 data-en="Mean monthly temperature (°C)">อุณหภูมิเฉลี่ยรายเดือน (°C)</h4>
+        <div class="fig" style="min-height:230px"><svg id="tempfig" aria-label="อุณหภูมิเฉลี่ยรายเดือน"></svg></div></div>
+    </div>
+    <p data-en="Within one province, the mountains of Bo Kluea get up to 489 mm of rain in August against 291.5 mm in Nan town, and are about 4–5 °C cooler. The same species grows along this whole gradient.">ในจังหวัดเดียว ภูเขาที่บ่อเกลือมีฝนเดือน ส.ค. ถึง 489 มม. เทียบกับ 291.5 มม. ในเมืองน่าน และเย็นกว่าราว 4–5 °C โดยมะแข่นขึ้นได้ตลอดแนวไล่ระดับนี้</p>
+    <p class="note" data-en="Sources: TMD Nan station 48331 (1991–2020); TMD/HII Bo Kluea (2017–2022); group slides">ที่มา: กรมอุตุฯ สถานีน่าน 48331 (2534–2563); กรมอุตุฯ/สสน. บ่อเกลือ (2560–2565); สไลด์ของกลุ่ม</p>
+  </div>
+</section>
+
+<section class="band dark ch" id="s-phufa">
+  <div class="wrap two" style="align-items:center">
+    <div>
+      <span class="kick" data-en="4 · Study area">4 · พื้นที่ศึกษา</span>
+      <h2 data-en="Phu Fa Development Center (Royal Initiative)">ศูนย์ภูฟ้าพัฒนา อันเนื่องมาจากพระราชดำริฯ</h2>
+      <dl class="kv dk"><dt data-en="Location">ที่ตั้ง</dt><dd data-en="Ban Pha Suk, Phu Fa, Bo Kluea, Nan">บ้านผาสุข ตำบลภูฟ้า อำเภอบ่อเกลือ จังหวัดน่าน</dd>
+        <dt data-en="Area">พื้นที่ศูนย์</dt><dd data-en="1,812 rai 3 ngan 78 sq. wa">1,812 ไร่ 3 งาน 78 ตารางวา</dd>
+        <dt data-en="Landscape">ลักษณะพื้นที่</dt><dd data-en="High mountains and slopes">ภูเขาสูงและพื้นที่ลาดชัน</dd></dl>
+    </div>
+    <figure class="mapfig"><img src="img/phufa-map.jpg" alt="แผนที่ดาวเทียมรอบศูนย์ภูฟ้าพัฒนา"><figcaption class="note">Map data: Google</figcaption></figure>
+  </div>
+</section>
+
+<section class="band ch" id="s-plant">
+  <div class="wrap">
+    <span class="kick" data-en="5 · The plant">5 · รู้จักพืช</span>
+    <h2 data-en="Four <i>Zanthoxylum</i> species are used as spices in Thailand">พืชสกุลมะแข่นที่ใช้เป็นเครื่องเทศในไทย มี 4 ชนิด</h2>
+    <p data-en="Rutaceae family · <i>Zanthoxylum</i> spp. (about 225 species worldwide)">วงศ์ส้ม (Rutaceae) · สกุล <i>Zanthoxylum</i> ทั่วโลกราว 225 ชนิด</p>
+    <div class="sppkey" data-en="The two trees are told apart by their inflorescence: makwhaen has a <b>cyme</b>, makhwuang a <b>panicle</b>.">ไม้ต้น 2 ชนิดแยกกันได้จากช่อดอก: มะแข่นเป็นช่อแบบ <b>cyme</b> ส่วนมะข่วงเป็นช่อแบบ <b>panicle</b></div>
+    <div class="sppg">
+      <h3 class="grp" data-en="Tree">ไม้ต้น (Tree)</h3>
+      <div class="spp2">
+        <figure class="on"><div class="pv"><img src="img/sp-myri.jpg" alt="ผลแห้งมะแข่น"><svg viewBox="0 0 120 130" class="inflo" role="img" aria-label="ช่อแบบ cyme"><path d="M60 118V22M60 80 34 58M60 80 86 58M34 58 18 44M34 58 44 42M86 58 76 42M86 58 102 44" stroke="#3f8a4a" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="60" cy="17" r="4.2" fill="#e05a4f" stroke="#9e2620" stroke-width="1"/><text x="67" y="19" font-size="9" fill="currentColor">1</text><circle cx="34" cy="54" r="4.2" fill="#e05a4f" stroke="#9e2620" stroke-width="1"/><text x="21" y="58" font-size="9" fill="currentColor">2</text><circle cx="86" cy="54" r="4.2" fill="#e05a4f" stroke="#9e2620" stroke-width="1"/><text x="93" y="58" font-size="9" fill="currentColor">2</text><circle cx="17" cy="40" r="4.2" fill="#e05a4f" stroke="#9e2620" stroke-width="1"/><text x="13" y="32" font-size="9" fill="currentColor">3</text><circle cx="44" cy="38" r="4.2" fill="#e05a4f" stroke="#9e2620" stroke-width="1"/><text x="41" y="30" font-size="9" fill="currentColor">3</text><circle cx="76" cy="38" r="4.2" fill="#e05a4f" stroke="#9e2620" stroke-width="1"/><text x="73" y="30" font-size="9" fill="currentColor">3</text><circle cx="103" cy="40" r="4.2" fill="#e05a4f" stroke="#9e2620" stroke-width="1"/><text x="100" y="32" font-size="9" fill="currentColor">3</text><text x="60" y="128" text-anchor="middle" font-size="10" fill="currentColor" font-style="italic">cyme</text></svg></div><figcaption><b>มะแข่น</b><i>Z. myriacanthum</i> Wall. ex Hook. f.<span data-en="Inflorescence: cyme">ช่อดอก: cyme</span></figcaption></figure>
+        <figure><div class="pv"><img src="img/sp-rhetsa.jpg" alt="กิ่ง ใบ และผลมะข่วง"><svg viewBox="0 0 120 130" class="inflo" role="img" aria-label="ช่อแบบ panicle"><path d="M60 118V18M60 104l-30 -12M45 98l-7 -10M60 86l26 -12M73 80l7 -10M60 68l-22 -12M49 62l-7 -10M60 50l18 -12M69 44l7 -10" stroke="#3f8a4a" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="60" cy="13" r="4.2" fill="#e05a4f" stroke="#9e2620" stroke-width="1"/><text x="67" y="15" font-size="9" fill="currentColor">1</text><circle cx="30" cy="90" r="4.2" fill="#e05a4f" stroke="#9e2620" stroke-width="1"/><circle cx="38" cy="86" r="4.2" fill="#e05a4f" stroke="#9e2620" stroke-width="1"/><circle cx="86" cy="72" r="4.2" fill="#e05a4f" stroke="#9e2620" stroke-width="1"/><circle cx="80" cy="68" r="4.2" fill="#e05a4f" stroke="#9e2620" stroke-width="1"/><circle cx="38" cy="54" r="4.2" fill="#e05a4f" stroke="#9e2620" stroke-width="1"/><circle cx="42" cy="50" r="4.2" fill="#e05a4f" stroke="#9e2620" stroke-width="1"/><circle cx="78" cy="36" r="4.2" fill="#e05a4f" stroke="#9e2620" stroke-width="1"/><circle cx="76" cy="32" r="4.2" fill="#e05a4f" stroke="#9e2620" stroke-width="1"/><text x="60" y="128" text-anchor="middle" font-size="10" fill="currentColor" font-style="italic">panicle</text></svg></div><figcaption><b>มะข่วง</b><i>Z. rhetsa</i> (Roxb.) DC.<span data-en="Inflorescence: panicle">ช่อดอก: panicle</span></figcaption></figure>
+      </div>
+      <h3 class="grp" data-en="Shrub">ไม้พุ่ม (Shrub)</h3>
+      <div class="spp2">
+        <figure><div class="pv"><img src="img/sp-armatum.jpg" alt="ผลห่อเจียว"><img src="img/sp-armatum-leaf.jpg" alt="ใบห่อเจียว"></div><figcaption><b>ห่อเจียว</b><i>Z. armatum</i> DC.<span data-en="Leaves shown">ภาพขวา: ใบ</span></figcaption></figure>
+        <figure><div class="pv"><img src="img/sp-acantho.jpg" alt="ผลมะมาด"><img class="wbg" src="img/sp-acantho-branch.jpg" alt="กิ่งมะมาดที่มีหนาม"></div><figcaption><b>มะมาด</b><i>Z. acanthopodium</i> DC.<span data-en="Right: spiny branch">ภาพขวา: กิ่งมีหนาม</span></figcaption></figure>
+      </div>
+    </div>
+
+    <div class="ours">
+      <div>
+        <span class="tag" data-en="Our plant">พืชในงานนี้</span>
+        <h3 class="ourh">Makwhaen Pepper</h3>
+        <div class="lat"><i>Zanthoxylum myriacanthum</i> Wall. ex Hook. f.</div>
+        <dl class="morph">
+          <dt data-en="Growth form">ลักษณะวิสัย</dt><dd data-en="A woody tree">ไม้ต้นเนื้อแข็ง</dd>
+          <dt data-en="Stem">ลำต้น</dt><dd data-en="Trunk and branches bear prickles or spines">ลำต้นและกิ่งมีหนาม</dd>
+          <dt data-en="Leaves">ใบ</dt><dd data-en="Pinnately compound, alternate; leaflets in pairs along the rachis">ใบประกอบแบบขนนก เรียงสลับ ใบย่อยเรียงเป็นคู่ตามแกนกลาง</dd>
+          <dt data-en="Flowers">ดอก</dt><dd data-en="Small, in inflorescences">ดอกเล็ก ออกเป็นช่อ</dd>
+          <dt data-en="Fruits">ผล</dt><dd data-en="Small, round, split open when ripe to show the seed">ผลเล็กกลม แตกเมื่อแก่ เผยเมล็ด</dd>
+        </dl>
+        <p class="note">Suksathan et al. (2009)</p>
+      </div>
+      <div class="strip">
+        <figure><img src="img/mk-leaf.jpg" alt=""><figcaption data-en="Leaves">ใบ</figcaption></figure>
+        <figure><img src="img/mk-trunk.jpg" alt=""><figcaption data-en="Prickly trunk">ลำต้นมีหนาม</figcaption></figure>
+        <figure><img src="img/mk-flower.jpg" alt=""><figcaption data-en="Flowers">ดอก</figcaption></figure>
+        <figure><img src="img/mk-fruit.jpg" alt=""><figcaption data-en="Fruits">ผล</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="two" style="margin-top:clamp(28px,4vw,48px)">
+      <div class="bot2"><h3 style="font-size:19px" data-en="Main aroma compounds">สารให้กลิ่นหลัก</h3>
+        <dl><dt>Sabinene</dt><dd data-en="Green, pine-like">กลิ่นเขียว คล้ายสน</dd><dt>Limonene</dt><dd data-en="Fresh citrus">กลิ่นซิตรัสสดชื่น</dd><dt>Terpinen-4-ol</dt><dd data-en="Warm, woody">กลิ่นอุ่น คล้ายไม้</dd><dt>Sanshool</dt><dd data-en="The tingle on the tongue">ความซ่า-ชาบนลิ้น</dd></dl>
+        <p class="note" data-en="Sriwichai et al. 2019. Thai studies use both <i>Z. myriacanthum</i> and <i>Z. limonella</i> for makwhaen; we follow <i>Z. myriacanthum</i>.">Sriwichai et al. 2019 · งานวิจัยไทยใช้ทั้ง <i>Z. myriacanthum</i> และ <i>Z. limonella</i> เรียกมะแขว่น งานนี้ยึด <i>Z. myriacanthum</i></p></div>
+      <div><h3 style="margin-top:0;font-size:19px" data-en="Value ladder (baht per kg fresh fruit)">บันไดมูลค่า (บาทต่อ กก.ผลสด)</h3>
+        <div class="ladder">
+          <div><span data-en="Sell fresh">ขายผลสด</span><strong>25–30 ฿</strong></div>
+          <div><span data-en="Dried, retail (270–350 ฿/kg dried)">ผลแห้ง ราคาปลีก (270–350 ฿/กก.แห้ง)</span><strong>90–116.7 ฿</strong></div>
+          <div><span data-en="Extract with known quality">สารสกัดที่รู้คุณภาพ</span><strong>?</strong></div>
+        </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band ch" id="s-gap" style="background:var(--panel)">
+  <div class="wrap">
+    <span class="kick" data-en="6 · The gap">6 · ช่องว่างของงานวิจัย</span>
+    <h2 data-en="We know what is in makwhaen, but not why it varies">เรารู้ว่าในมะแข่นมีสารอะไร แต่ยังไม่รู้ว่าทำไมมันต่างกัน</h2>
+    <h3 class="fh" data-en="What might shape the scent">ปัจจัยที่อาจกำหนดกลิ่น</h3>
+    <div class="factors lightf">
+      <div><svg viewBox="0 0 44 44"><path d="M2 40 L16 12 L24 24 L30 16 L42 40Z" fill="#7fa58a"/><path d="M14 8h4M16 6v4" stroke="#e9c46a" stroke-width="2"/></svg><b data-en="Elevation">ความสูง</b><span data-en="700, 1,000 and 1,300 m">700, 1,000 และ 1,300 ม.</span></div>
+      <div><svg viewBox="0 0 44 44"><rect x="18" y="4" width="8" height="28" rx="4" fill="none" stroke="#cfccc2" stroke-width="2"/><circle cx="22" cy="34" r="7" fill="#6aa6d8"/><rect x="20" y="16" width="4" height="18" fill="#6aa6d8"/></svg><b data-en="Temperature">อุณหภูมิ</b><span data-en="Cooler with height">เย็นลงเมื่อสูงขึ้น</span></div>
+      <div><svg viewBox="0 0 44 44"><path d="M22 5C16 15 11 21 11 28a11 11 0 0 0 22 0c0-7-5-13-11-23z" fill="#6aa6d8"/></svg><b data-en="Relative humidity">ความชื้นสัมพัทธ์</b><span data-en="Air moisture at each plot">ความชื้นอากาศแต่ละ plot</span></div>
+      <div><svg viewBox="0 0 44 44"><rect x="4" y="18" width="36" height="22" rx="3" fill="#8a6a3c"/><g fill="#b58b5a"><circle cx="12" cy="26" r="2"/><circle cx="26" cy="30" r="2.5"/><circle cx="34" cy="24" r="1.6"/></g><path d="M22 18c0-8 6-12 10-12-1 6-5 10-10 12z" fill="#7fa58a"/></svg><b data-en="Soil">ดิน</b><span data-en="pH, moisture, organic matter">pH ความชื้น อินทรียวัตถุ</span></div>
+      <div><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="9" fill="#f2c522"/><g stroke="#f2c522" stroke-width="2.5" stroke-linecap="round"><path d="M22 3v6M22 35v6M3 22h6M35 22h6M9 9l4 4M31 31l4 4M35 9l-4 4M9 35l4-4"/></g></svg><b data-en="Light">แสง</b><span data-en="Light level or canopy cover">ปริมาณแสงหรือ canopy cover</span></div>
+      <div><svg viewBox="0 0 44 44"><path d="M3 40 L41 12 L41 40Z" fill="#7fa58a"/><path d="M8 12h12M14 6l6 6-6 6" stroke="#e9c46a" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><b data-en="Topography">ภูมิประเทศ</b><span data-en="Slope and aspect">ความลาดชันและทิศทางลาดเขา</span></div>
+    </div>
+    <div class="gap">
+      <div><b data-en="What studies have done">สิ่งที่งานเดิมทำแล้ว</b><span data-en="Identified volatile compounds in makwhaen oil, often from one site or market samples.">ระบุสารระเหยในน้ำมันมะแข่น ส่วนใหญ่จากจุดเดียวหรือตัวอย่างจากตลาด</span></div>
+      <div><b data-en="What reports hint at">สิ่งที่รายงานบอกเป็นนัย</b><span data-en="Proportions of limonene, sabinene and terpinen-4-ol differ between studies and origins.">สัดส่วนลิโมนีน ซาบินีน เทอร์พิเนน-4-ออล ต่างกันระหว่างงานและแหล่งที่มา</span></div>
+      <div class="miss"><b data-en="What is missing">สิ่งที่ยังขาด</b><span data-en="Sampling along an elevation gradient with the environment of each plot measured, and analysing the same extracts by both e-nose and GC-MS. The best extraction condition is also unknown.">การเก็บตัวอย่างตามแนวความสูง พร้อมวัดสภาพแวดล้อมของแต่ละ plot แล้ววิเคราะห์สารสกัดเดียวกันด้วยทั้ง e-nose และ GC-MS และยังไม่มีใครหาสภาวะสกัดที่เหมาะสม</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band qband ch" id="s-q">
+  <div class="wrap two" style="align-items:center">
+    <div class="qmark" aria-hidden="true">?</div>
+    <div>
+      <span class="kick" style="color:var(--gold)" data-en="7 · Our questions">7 · คำถามวิจัยของเรา</span>
+      <div class="qs">
+        <div><i>RQ1</i><b data-en="Do extracts of makwhaen fruit from different elevations differ in aroma fingerprint and volatile compound profile?">สารสกัดจากผลมะแข่นที่เก็บจากระดับความสูงต่างกัน มี Aroma Fingerprint และองค์ประกอบสารระเหยต่างกันหรือไม่</b></div>
+        <div><i>RQ2</i><b data-en="How are selected environmental factors related to that variation?">ปัจจัยสิ่งแวดล้อมที่คัดเลือก สัมพันธ์กับความแปรผันนั้นอย่างไร</b></div>
+        <div><i>RQ3</i><b data-en="How do the conditions of sequential MaB → PLE extraction affect yield and the chemical characteristics of the extract?">เงื่อนไขการสกัดต่อเนื่อง MaB → PLE มีผลต่อ Extraction Yield และคุณลักษณะทางเคมีของสารสกัดอย่างไร</b></div>
+      </div>
+      <p class="hyp" data-en="<b style='color:#f1efe8'>Hypotheses:</b> H1 extracts differ by elevation · H2 environmental factors relate to that variation · H3 changing MaB → PLE conditions changes yield and chemistry"><b style="color:#f1efe8">สมมติฐาน:</b> H1 สารสกัดต่างกันตามระดับความสูง · H2 ปัจจัยสิ่งแวดล้อมสัมพันธ์กับความแปรผัน · H3 เงื่อนไข MaB → PLE ที่เปลี่ยนไปทำให้ผลผลิตและคุณลักษณะทางเคมีเปลี่ยน</p>
+      <a class="cta" href="#academic" data-en="How we will answer this →">เราจะตอบคำถามนี้อย่างไร →</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= PAGE 2: objectives + 8–13 ================= -->
+<main id="academic" hidden>
+<style>
+.phead{background:var(--night);color:#f1efe8}
+.phead h1{font-size:clamp(26px,3.4vw,44px);font-weight:900;font-family:Anuphan,sans-serif}
+.phead .th{color:#cfccc2;font-size:clamp(16px,1.5vw,19px);max-width:72ch}
+.obj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.obj div{border-top:3px solid var(--gold);padding-top:12px}
+.obj i{font-style:normal;font-family:Anuphan,sans-serif;font-weight:900;color:var(--gold);font-size:26px;display:block;line-height:1}
+.obj b{display:block;color:#f1efe8;margin-top:6px}
+.obj.hy{margin-top:18px}.obj.hy div{border-top-color:rgba(230,201,122,.45)}.obj.hy i{font-size:20px}.obj.hy span{color:#e4e7e0}
+.obj span{font-size:15px;color:#cfccc2}
+.pgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.box{border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2vw,24px);background:var(--bg)}
+.box h3{font-family:Anuphan;font-size:19px;font-weight:600;color:var(--forest);margin-bottom:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.box h3 i{width:12px;height:12px;border-radius:3px}
+.box ul{margin:.3em 0 0;padding-left:1.1em;font-size:16px}.box li{margin:.25em 0}
+.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}
+.num{font-family:Anuphan;font-weight:700;color:var(--berry);font-size:15px;display:block;margin-bottom:6px}
+.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:10px}
+.pipe div{position:relative;padding:12px 14px 12px 0;border-top:4px solid var(--forest);font-size:15px}
+.pipe div::before{content:"";position:absolute;top:-11px;left:0;width:18px;height:18px;border-radius:50%;background:var(--forest)}
+.pipe b{font-family:Anuphan;display:block}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+.fc{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
+.fc svg{width:100%;height:96px;background:var(--panel);border-radius:8px}
+.fc b{font-family:Anuphan;font-size:16px}
+.fc .d{font-size:14px;color:var(--soft)}
+.fc .k{font-size:14px}
+.cap{display:block;margin-top:6px;padding:8px 10px;border-left:3px solid var(--gold);background:var(--panel);border-radius:0 8px 8px 0;font:italic 13.5px/1.5 Inter,sans-serif;color:var(--ink)}.fc .cap{margin-top:auto}#tabs td:first-child{white-space:nowrap}
+.fc .k em{font-style:normal;font-weight:600;color:var(--forest)}
+.chk{list-style:none;padding:0;margin:0}
+.chk li{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:16px}
+.chk b{flex:none;width:7em;color:var(--forest);font-family:Anuphan}
+.chk li.done b{color:var(--soft)}
+@media(max-width:1000px){.pgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.c2,.c3,.c4,.c6{grid-column:span 2}.figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.pgrid,.figs{grid-template-columns:minmax(0,1fr)}.c2,.c3,.c4,.c6{grid-column:auto}.obj,.pipe{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<section class="band phead ch" id="p-top">
+  <div class="wrap">
+    <span class="kick" style="color:var(--gold)" data-en="Research framework · Progress 2">กรอบงานวิจัย · ความคืบหน้าครั้งที่ 2</span>
+    <h1>Environmental and Elevational Variation in Aroma and Phytochemical Profiles of Makwhaen (<i>Zanthoxylum myriacanthum</i>) Fruits in Nan, Thailand</h1>
+    <p class="th" data-en="We study how aroma and volatile composition of makwhaen fruit extracts vary across elevations, how this relates to the environment, and we optimise a sequential MaB → PLE extraction.">ศึกษาความแปรผันของลักษณะกลิ่นและองค์ประกอบสารระเหยในสารสกัดจากผลมะแข่นที่เก็บจากระดับความสูงต่างกัน ความสัมพันธ์กับปัจจัยสิ่งแวดล้อม และพัฒนากระบวนการสกัดแบบต่อเนื่อง MaB → PLE</p>
+    <div class="obj">
+      <div><i>O1</i><b data-en="Compare aroma and volatiles across elevations">เปรียบเทียบกลิ่นและสารระเหยตามระดับความสูง</b><span data-en="Aroma fingerprints and volatile profiles of fruit extracts, by e-nose and HS-SPME-GC-MS">Aroma Fingerprint และองค์ประกอบสารระเหยของสารสกัด ด้วย e-nose และ HS-SPME-GC-MS</span></div>
+      <div><i>O2</i><b data-en="Link to the environment">เชื่อมโยงกับสิ่งแวดล้อม</b><span data-en="Relationships between selected environmental factors and the variation in aroma and volatiles">ความสัมพันธ์ระหว่างปัจจัยสิ่งแวดล้อมที่คัดเลือก กับความแปรผันของกลิ่นและสารระเหย</span></div>
+      <div><i>O3</i><b data-en="Optimise MaB → PLE extraction">หาสภาวะสกัด MaB → PLE ที่เหมาะสม</b><span data-en="Evaluate extraction yield and chemical characteristics of the extracts">ประเมิน Extraction Yield และคุณลักษณะทางเคมีของสารสกัดที่ได้</span></div>
+    </div>
+    <div class="obj hy">
+      <div><i>H1</i><span data-en="Extracts from different elevations differ in aroma fingerprint and volatile composition">สารสกัดจากระดับความสูงต่างกัน มี Aroma Fingerprint และองค์ประกอบสารระเหยต่างกัน</span></div>
+      <div><i>H2</i><span data-en="Selected environmental factors are related to that variation">ปัจจัยสิ่งแวดล้อมที่คัดเลือก สัมพันธ์กับความแปรผันของกลิ่นและสารระเหย</span></div>
+      <div><i>H3</i><span data-en="Changing MaB → PLE conditions changes yield and chemical characteristics">การเปลี่ยนเงื่อนไข MaB → PLE ส่งผลต่อ Extraction Yield และคุณลักษณะทางเคมี</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band ch" id="p-site" style="background:var(--panel)">
+  <div class="wrap">
+    <span class="kick" data-en="8 · Sampling design">8 · การออกแบบการเก็บตัวอย่าง</span>
+    <h2 data-en="3 elevations × 3 plots × 3 trees = 27 trees">3 ระดับความสูง × 3 plots × 3 ต้น = 27 ต้น</h2>
+    <div class="pgrid" style="margin-top:16px">
+      <div class="box c4">
+        <div class="fig" style="min-height:340px"><svg id="mtnfig" aria-label="ภาพตัดภูเขา 3 ระดับความสูง แต่ละระดับมี 3 plots"></svg></div>
+        <div class="legend"><span style="--c:#c8342b" data-en="Makwhaen tree">ต้นมะแข่น</span><span style="--c:#4f8a3c" data-en="Plot (3 trees)">Plot (3 ต้น)</span></div>
+      </div>
+      <div class="box c2">
+        <h3 data-en="Sampling plan">แผนการเก็บ</h3>
+        <ul>
+          <li data-en="3 elevations: 700, 1,000 and 1,300 m">3 ระดับความสูง: 700, 1,000 และ 1,300 ม.</li>
+          <li data-en="3 plots per elevation, 3 trees per plot: 27 trees">3 plots ต่อระดับ และ 3 ต้นต่อ plot รวม 27 ต้น</li>
+          <li data-en="Collect each tree separately, then pool the 3 trees of a plot: 9 pooled samples for the main experiment">เก็บแยกต้นก่อน แล้วรวม 3 ต้นใน plot เดียวกัน ได้ 9 pooled samples สำหรับ Main experiment</li>
+          <li data-en="Pilot samples for optimisation are kept separate from the main samples">ตัวอย่าง Pilot สำหรับ Optimization แยกจากตัวอย่างหลัก</li>
+          <li data-en="Study area: Phu Fa Center, Bo Kluea, Nan">พื้นที่ศึกษา: ศูนย์ภูฟ้า อ.บ่อเกลือ จ.น่าน</li>
+          <li data-en="Plots must be genuinely separate areas, not one area split into 3 without a reason">แต่ละ plot ต้องเป็นพื้นที่ที่แยกจากกันจริง ไม่ใช่แบ่งพื้นที่เดียวกันเป็น 3 ส่วนโดยไม่มีเหตุผลรองรับ</li>
+        </ul>
+        <p class="note" data-en="Species still to be confirmed with a voucher specimen: do not conclude it is <i>Z. myriacanthum</i> yet.">ชนิดพืชยังต้องยืนยันด้วย voucher specimen ยังไม่ควรสรุปว่าเป็น <i>Z. myriacanthum</i></p>
+      </div>
+    </div>
+    <div class="pgrid" style="margin-top:16px">
+      <div class="box c2">
+        <h3 data-en="Sample quantity (draft)">ปริมาณตัวอย่าง (เบื้องต้น)</h3>
+        <table class="qty"><tbody>
+          <tr><td data-en="1 tree">1 ต้น</td><td>–</td><td><b>0.5 kg</b></td></tr>
+          <tr><td>1 plot</td><td>3 × 0.5</td><td><b>1.5 kg</b></td></tr>
+          <tr><td data-en="1 elevation">1 ระดับ</td><td>3 × 1.5</td><td><b>4.5 kg</b></td></tr>
+          <tr class="tot"><td data-en="Total">รวม</td><td>3 × 4.5</td><td><b>13.5 kg</b></td></tr>
+        </tbody></table>
+        <p class="note" data-en="Fresh fruit. Not yet known to be enough: must be calculated from what pilot extraction, the main experiment, e-nose, HS-SPME-GC-MS, chemical characterisation and reserve samples actually need.">ผลสด ยังสรุปไม่ได้ว่าพอ ต้องคำนวณจากปริมาณที่ใช้จริงใน pilot extraction, main experiment, e-nose, HS-SPME-GC-MS, chemical characterization และตัวอย่างสำรอง</p>
+      </div>
+      <div class="box c2">
+        <h3 data-en="Pooling">การรวมตัวอย่าง (pooling)</h3>
+        <ol class="steps">
+          <li data-en="Collect each tree separately with a Tree ID">เก็บผลแยกต้น กำหนด Tree ID</li>
+          <li data-en="Weigh the fresh sample of each tree">ชั่งน้ำหนักสดของแต่ละต้น</li>
+          <li data-en="Keep an aliquot from each tree: tree-level data and reserve">เก็บ aliquot แยกแต่ละต้นไว้ เป็นข้อมูลรายต้นและตัวอย่างสำรอง</li>
+          <li data-en="Pool the 3 trees of a plot into 1 composite sample">รวม 3 ต้นใน plot เดียวกันเป็น 1 composite sample</li>
+          <li data-en="Equal share from each tree, on a dry-matter basis">ใช้แต่ละต้นสัดส่วนเท่ากัน คิดบน dry-matter basis</li>
+          <li data-en="9 composite samples from 9 plots">ได้ 9 composite samples จาก 9 plots</li>
+        </ol>
+        <p class="note" data-en="After pooling, the unit for comparing elevations is the plot (n = 3 per elevation), not 27 trees.">หลัง pooling หน่วยทดลองคือ plot (n = 3 ต่อระดับ) ไม่ใช่ 27 ต้น</p>
+      </div>
+      <div class="box c2">
+        <h3 data-en="Record at collection">บันทึกตอนเก็บ</h3>
+        <ul class="tags">
+          <li>Elevation</li><li>Plot ID</li><li>Tree ID</li><li>GPS</li><li data-en="Tree height, crown (if possible)">ความสูงต้น ทรงพุ่ม (ถ้าวัดได้)</li><li data-en="Tree condition">สภาพต้น</li><li>Fruit maturity stage</li><li data-en="Date and time">วันที่และเวลา</li>
+        </ul>
+        <p style="margin-top:12px" data-en="<b>Voucher specimen</b> to confirm the species."><b>Voucher specimen</b> เพื่อยืนยันชนิดพืช</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band ch" id="p-collect">
+  <div class="wrap">
+    <span class="kick" data-en="9 · Environmental data">9 · ข้อมูลสิ่งแวดล้อม</span>
+    <h2 data-en="Environment measured at every plot">วัดสภาพแวดล้อมของทุก plot</h2>
+    <p data-en="These data are used to analyse their relationship with aroma (O2).">ข้อมูลนี้ใช้วิเคราะห์ความสัมพันธ์กับลักษณะกลิ่น (O2)</p>
+    <div class="envchk">
+      <div class="envhd"><span data-en="Tick what we can actually measure">ติ๊กอันที่วัดได้จริง</span><em id="envcount">0 / 6</em></div>
+      <ul>
+      <li><label><input type="checkbox" data-k="elev"><span class="bx" aria-hidden="true"></span><b>Elevation</b><span class="dd" data-en="Elevation">ระดับความสูง</span></label></li>
+      <li><label><input type="checkbox" data-k="temp"><span class="bx" aria-hidden="true"></span><b>Temperature</b><span class="dd" data-en="Temperature · data logger in each plot">อุณหภูมิ · data logger ในแต่ละ plot</span></label></li>
+      <li><label><input type="checkbox" data-k="rh"><span class="bx" aria-hidden="true"></span><b>Relative humidity</b><span class="dd" data-en="Relative humidity · data logger in each plot">ความชื้นสัมพัทธ์ · data logger ในแต่ละ plot</span></label></li>
+      <li><label><input type="checkbox" data-k="soil"><span class="bx" aria-hidden="true"></span><b>Soil properties</b><span class="dd" data-en="pH, moisture, organic matter (texture if possible)">pH, moisture, organic matter (texture ถ้าทำได้)</span></label></li>
+      <li><label><input type="checkbox" data-k="light"><span class="bx" aria-hidden="true"></span><b>Light exposure</b><span class="dd" data-en="Light intensity or PAR, canopy cover">Light intensity หรือ PAR, canopy cover</span></label></li>
+      <li><label><input type="checkbox" data-k="topo"><span class="bx" aria-hidden="true"></span><b>Topography</b><span class="dd" data-en="Slope and aspect">ความลาดชันและทิศทางลาดเขา</span></label></li>
+      </ul>
+      <p class="note" data-en="Ticks are saved in this browser only. Repeated logger readings are not extra biological replicates: use the plot as the data unit.">ติ๊กที่เลือกจะจำไว้ในเบราว์เซอร์นี้เท่านั้น · ค่าที่ logger บันทึกซ้ำหลายครั้ง ไม่ใช่ biological replicates เพิ่ม ให้ใช้ plot เป็นหน่วยข้อมูล</p>
+    </div>
+  </div>
+</section>
+
+<section class="band ch" id="p-lab" style="background:var(--panel)">
+  <div class="wrap">
+    <span class="kick" data-en="10 · Sample preparation, extraction and analysis">10 · การเตรียมตัวอย่าง การสกัด และการวิเคราะห์</span>
+    <h2 data-en="From Nan to the lab, then extraction">จากน่านถึงแล็บ แล้วค่อยสกัด</h2>
+    <div class="flow"><span data-en="Harvest">เก็บเกี่ยว</span><span data-en="Transport to Bangkok">ขนส่งมากรุงเทพฯ</span><span data-en="Weigh + moisture">ชั่ง + วัดความชื้น</span><span data-en="Vacuum-oven drying">อบแห้ง vacuum oven</span><span>MaB → PLE</span><span>e-nose · GC-MS</span></div>
+    <div class="pgrid" style="margin-top:16px">
+      <div class="box c2"><span class="num" data-en="Phase 0 · Harvest">Phase 0 · เก็บเกี่ยว</span><h3 data-en="Same maturity at every elevation">ระยะความแก่เท่ากันทุกระดับ</h3>
+        <p data-en="Harvest criteria to set:">เกณฑ์ที่ต้องกำหนด:</p>
+        <ul class="tags"><li data-en="Pericarp colour">สี pericarp</li><li data-en="Fruit completeness">ความสมบูรณ์ของผล</li><li data-en="Development stage">ระยะการพัฒนา</li><li data-en="Pericarp starting to open">pericarp เริ่มเปิด</li><li data-en="Seed release">เมล็ดหลุด</li><li data-en="Discard damaged or mouldy fruit">คัดผลเสีย/มีเชื้อราออก</li></ul>
+        <p class="note" data-en="Tell natural dehiscence (from ripening) apart from opening caused by water loss or handling. If maturity differs between elevations, record it so it does not confound the comparison.">แยก natural dehiscence ตามความแก่ ออกจากการเปิดเพราะเสียความชื้นหรือการจัดการ ถ้าความแก่ต่างกันตามระดับความสูง ต้องบันทึกไว้ ไม่ให้เป็นปัจจัยกวน</p></div>
+      <div class="box c2"><span class="num" data-en="Phase 0 · Transport">Phase 0 · ขนส่ง</span><h3 data-en="Keep pericarps closed, seeds in">ไม่ให้ผลแห้งจนเปิด เมล็ดหลุด</h3>
+        <p data-en="Risk: fruit dries and pericarps open on the way from Nan to Bangkok, so seeds fall out before the lab. To design:">ความเสี่ยง: ระหว่างขนส่งจากน่านมากรุงเทพฯ ผลอาจแห้ง pericarp เปิด เมล็ดหลุดก่อนถึงแล็บ สิ่งที่ต้องออกแบบ:</p>
+        <ul class="tags"><li data-en="Container">ภาชนะ</li><li data-en="Foam box">กล่องโฟม</li><li data-en="Cushioning">วัสดุกันกระแทก</li><li data-en="Temperature">อุณหภูมิ</li><li data-en="Humidity">ความชื้น</li><li data-en="Ventilation">การระบายอากาศ</li><li data-en="No crushing">กันกดทับ</li><li data-en="Travel time">ระยะเวลา</li><li data-en="Mould and fermentation">เชื้อรา/การหมัก</li><li data-en="Check on arrival">ตรวจสภาพเมื่อถึงแล็บ</li></ul>
+        <p class="note" data-en="Wet cloth or sealed containers keep moisture in but raise mould risk: needs evidence before use. Also plan storage while waiting for preparation.">ผ้าเปียกหรือปิดภาชนะช่วยเก็บความชื้น แต่เสี่ยงเชื้อรา ต้องมีหลักฐานก่อนใช้ และต้องวางแผนเก็บรักษาระหว่างรอเตรียมตัวอย่าง</p></div>
+      <div class="box c2"><span class="num" data-en="Phase 0 · Drying">Phase 0 · อบแห้ง</span><h3 data-en="Vacuum oven, conditions from a pilot">vacuum oven เลือกสภาวะจาก pilot</h3>
+        <ol class="steps"><li data-en="Weigh fresh fruit before drying">ชั่งผลสดก่อนอบ</li><li data-en="Moisture / dry matter on a representative subsample">วัดความชื้นหรือ dry matter จากตัวอย่างตัวแทน</li><li data-en="Drying may lose or change volatiles">การอบอาจทำให้สารระเหยหายหรือเปลี่ยน</li><li data-en="Split for aroma analysis and extraction">แบ่งตัวอย่างสำหรับวิเคราะห์กลิ่นและสำหรับสกัด</li><li data-en="Same dry-sample storage for every plot">เก็บตัวอย่างแห้งแบบเดียวกันทุก plot</li></ol>
+        <div class="formula">Dry matter = Fresh × (1 − moisture)<br>Fresh needed = Dry needed ÷ (1 − moisture)</div>
+        <p class="note" data-en="Hypothetical example only (not real makwhaen moisture): at 60% moisture, 100 g dry needs 100 ÷ 0.4 = 250 g fresh.">ตัวอย่างสมมติเท่านั้น (ไม่ใช่ความชื้นจริงของมะแข่น): ถ้าความชื้น 60% ต้องการแห้ง 100 g ต้องใช้สด 100 ÷ 0.4 = 250 g</p></div>
+    </div>
+    <div class="pgrid" style="margin-top:16px">
+      <div class="box c3"><span class="num" data-en="Phase 1 · Optimisation · answers O3">Phase 1 · Optimization · ตอบ O3</span><h3 data-en="Pilot samples">ตัวอย่าง Pilot</h3>
+        <div class="pipe"><div><b data-en="Optimise MaB">Optimize MaB</b><span data-en="First extraction step">การสกัดขั้นแรก</span></div><div><b data-en="Optimise PLE">Optimize PLE</b><span data-en="On the MaB residue from the chosen condition">ใช้กากจาก MaB ภายใต้เงื่อนไขที่เลือก</span></div><div><b data-en="Evaluate">ประเมิน</b><span data-en="Extraction yield and extract characteristics">Extraction Yield และคุณลักษณะสารสกัด</span></div><div><b data-en="Choose">เลือก</b><span data-en="Best sequential condition">เงื่อนไขสกัดต่อเนื่องที่เหมาะสม</span></div></div>
+        <p class="note" data-en="MaB residue before PLE: control its moisture, volatile loss, time between steps, storage if PLE cannot follow at once, and keep the same dry-matter basis.">กากหลัง MaB ก่อนเข้า PLE: ต้องควบคุมความชื้นของกาก การสูญเสียสารระเหย ระยะเวลาระหว่าง 2 ขั้น การเก็บรักษาถ้าทำ PLE ต่อทันทีไม่ได้ และ dry-matter basis ให้เท่ากัน</p>
+        <p data-en="<b>Solvent:</b> distilled water, for both MaB and PLE"><b>ตัวทำละลาย:</b> น้ำกลั่น ทั้ง MaB และ PLE</p>
+        <h4 class="fth">MaB · <span data-en="factors and levels">ปัจจัยและระดับ</span></h4>
+        <table class="ftab"><thead><tr><th>Factor</th><th>Level 1</th><th>Level 2</th><th>Level 3</th></tr></thead><tbody>
+          <tr><td data-en="Extraction temperature">อุณหภูมิการสกัด</td><td>Cold<br><small>4–10 °C</small></td><td>Room<br><small>25 ± 2 °C</small></td><td>Warm<br><small>40–50 °C</small></td></tr>
+          <tr><td data-en="Blending cycles">จำนวนรอบการปั่น</td><td>1</td><td>2</td><td>3</td></tr>
+          <tr><td data-en="Solvent-to-solid ratio">อัตราส่วนตัวทำละลายต่อของแข็ง</td><td>1:10</td><td>1:15</td><td>1:20</td></tr>
+        </tbody></table>
+        <h4 class="fth">PLE · <span data-en="factors and levels">ปัจจัยและระดับ</span></h4>
+        <table class="ftab"><thead><tr><th>Factor</th><th>Level 1</th><th>Level 2</th><th>Level 3</th></tr></thead><tbody>
+          <tr><td data-en="Extraction temperature">อุณหภูมิการสกัด</td><td>35 °C</td><td>55 °C</td><td>75 °C</td></tr>
+          <tr><td data-en="Pressure">ความดัน</td><td>Low</td><td>Medium</td><td>High</td></tr>
+        </tbody></table>
+        <p class="note" data-en="Factors and levels are set; the DOE layout (which combinations are run) is still to be chosen. Pressure values for Low/Medium/High still to be specified.">กำหนดปัจจัยและระดับแล้ว ยังต้องเลือกรูปแบบ DOE (จะรันชุดผสมไหนบ้าง) และระบุค่าความดันของ Low/Medium/High</p></div>
+      <div class="box c3"><span class="num" data-en="Phase 2 · Main experiment · answers O1">Phase 2 · Main experiment · ตอบ O1</span><h3 data-en="9 pooled samples">9 pooled samples</h3>
+        <div class="pipe"><div><b data-en="Apply condition">ใช้เงื่อนไขที่เลือก</b><span data-en="To all 9 plots">กับตัวอย่างทั้ง 9 plots</span></div><div><b data-en="2 fractions">แยก 2 fraction</b><span data-en="MaB fraction and PLE fraction">MaB fraction และ PLE fraction</span></div><div><b>e-nose</b><span data-en="Aroma fingerprint, sensor response pattern">Aroma Fingerprint รูปแบบการตอบสนองของเซนเซอร์</span></div><div><b>HS-SPME-GC-MS</b><span data-en="Compare volatile composition">เปรียบเทียบองค์ประกอบสารระเหย</span></div></div>
+        <p class="note" data-en="MaB and PLE extracts are analysed separately, showing differences both between elevations and between MaB and PLE.">วิเคราะห์สารสกัด MaB และ PLE แยกกัน จะเห็นทั้งความต่างระหว่างระดับความสูง และระหว่าง MaB กับ PLE</p></div>
+    </div>
+        <div class="box doe" style="margin-top:16px">
+      <span class="num" data-en="Proposed DOE · confirm with advisor">ข้อเสนอ DOE · รอยืนยันกับอาจารย์</span>
+      <h3 data-en="MaB: Box-Behnken (15 runs) → PLE: full factorial 3² (9 runs)">MaB: Box-Behnken (15 ชุด) → PLE: Full factorial 3² (9 ชุด)</h3>
+      <div class="doeg">
+        <div><h4 class="fth" data-en="MaB · Box-Behnken, 3 factors">MaB · Box-Behnken 3 ปัจจัย</h4>
+          <table class="ftab runs"><thead><tr><th>Run</th><th data-en="Temp.">อุณหภูมิ</th><th data-en="Cycles">รอบปั่น</th><th data-en="Ratio">อัตราส่วน</th></tr></thead><tbody><tr><td>1</td><td>Cold <small>(−1)</small></td><td>1 <small>(−1)</small></td><td>1:15 <small>(0)</small></td></tr><tr><td>2</td><td>Warm <small>(+1)</small></td><td>1 <small>(−1)</small></td><td>1:15 <small>(0)</small></td></tr><tr><td>3</td><td>Cold <small>(−1)</small></td><td>3 <small>(+1)</small></td><td>1:15 <small>(0)</small></td></tr><tr><td>4</td><td>Warm <small>(+1)</small></td><td>3 <small>(+1)</small></td><td>1:15 <small>(0)</small></td></tr><tr><td>5</td><td>Cold <small>(−1)</small></td><td>2 <small>(0)</small></td><td>1:10 <small>(−1)</small></td></tr><tr><td>6</td><td>Warm <small>(+1)</small></td><td>2 <small>(0)</small></td><td>1:10 <small>(−1)</small></td></tr><tr><td>7</td><td>Cold <small>(−1)</small></td><td>2 <small>(0)</small></td><td>1:20 <small>(+1)</small></td></tr><tr><td>8</td><td>Warm <small>(+1)</small></td><td>2 <small>(0)</small></td><td>1:20 <small>(+1)</small></td></tr><tr><td>9</td><td>Room <small>(0)</small></td><td>1 <small>(−1)</small></td><td>1:10 <small>(−1)</small></td></tr><tr><td>10</td><td>Room <small>(0)</small></td><td>3 <small>(+1)</small></td><td>1:10 <small>(−1)</small></td></tr><tr><td>11</td><td>Room <small>(0)</small></td><td>1 <small>(−1)</small></td><td>1:20 <small>(+1)</small></td></tr><tr><td>12</td><td>Room <small>(0)</small></td><td>3 <small>(+1)</small></td><td>1:20 <small>(+1)</small></td></tr><tr class=ctr><td>13</td><td>Room <small>(0)</small></td><td>2 <small>(0)</small></td><td>1:15 <small>(0)</small></td></tr><tr class=ctr><td>14</td><td>Room <small>(0)</small></td><td>2 <small>(0)</small></td><td>1:15 <small>(0)</small></td></tr><tr class=ctr><td>15</td><td>Room <small>(0)</small></td><td>2 <small>(0)</small></td><td>1:15 <small>(0)</small></td></tr></tbody></table>
+          <p class="note" data-en="Runs 13–15 are center points. Run order is randomised.">ชุด 13–15 คือ center point · ลำดับการรันจริงให้สุ่ม</p></div>
+        <div><h4 class="fth" data-en="PLE · full factorial 3², on residue from the chosen MaB">PLE · Full factorial 3² ใช้กากจาก MaB ที่เลือก</h4>
+          <table class="ftab runs"><thead><tr><th>Run</th><th data-en="Temp.">อุณหภูมิ</th><th data-en="Pressure">ความดัน</th></tr></thead><tbody><tr><td>1</td><td>35 °C</td><td>Low</td></tr><tr><td>2</td><td>35 °C</td><td>Medium</td></tr><tr><td>3</td><td>35 °C</td><td>High</td></tr><tr><td>4</td><td>55 °C</td><td>Low</td></tr><tr><td>5</td><td>55 °C</td><td>Medium</td></tr><tr><td>6</td><td>55 °C</td><td>High</td></tr><tr><td>7</td><td>75 °C</td><td>Low</td></tr><tr><td>8</td><td>75 °C</td><td>Medium</td></tr><tr><td>9</td><td>75 °C</td><td>High</td></tr></tbody></table>
+          <p class="note" data-en="Set single set-points before running: e.g. MaB 7 / 25 / 45 °C, and real pressure values (bar or psi) for Low/Medium/High.">ก่อนรันจริงต้องตั้งเป็นค่าเดียว เช่น MaB 7 / 25 / 45 °C และใส่ค่าความดันจริง (bar หรือ psi) แทน Low/Medium/High</p>
+          <div class="sumruns"><b>24</b><span data-en="pilot runs in total, vs 36 if every combination were run (before repeats)">ชุด pilot รวม เทียบกับ 36 ชุดถ้ารันครบทุกชุดผสม (ยังไม่นับทำซ้ำ)</span></div></div>
+      </div>
+      <h4 class="fth" style="margin-top:22px" data-en="What each term means">แต่ละคำหมายความว่าอะไร</h4>
+      <dl class="gloss"><div><dt>Box-Behnken Design (BBD)</dt><dd data-en="A design for 3+ factors that runs only combinations with one factor at its middle level and the other two at low or high: 15 runs instead of 27, still enough to find the optimum.">รูปแบบการทดลองสำหรับ 3 ปัจจัยขึ้นไป เลือกรันเฉพาะชุดที่ปัจจัยหนึ่งอยู่ระดับกลาง และอีก 2 ปัจจัยอยู่ระดับต่ำหรือสูง ใช้ 15 ชุดแทน 27 ชุด แต่ยังหาจุดที่ดีที่สุดได้</dd></div><div><dt>Full factorial 3²</dt><dd data-en="Every combination of 2 factors × 3 levels = 9 runs; used for PLE because it is small enough.">รันครบทุกชุดผสม 2 ปัจจัย × 3 ระดับ = 9 ชุด ใช้กับ PLE เพราะจำนวนน้อยพอ</dd></div><div><dt>Coded level (−1, 0, +1)</dt><dd data-en="Codes for low, middle and high so every factor is on the same scale and effects can be compared.">รหัสแทนระดับต่ำ กลาง สูง ทำให้ทุกปัจจัยอยู่สเกลเดียวกัน เทียบผลกันได้</dd></div><div><dt>Center point</dt><dd data-en="The run with every factor at its middle level, repeated 3 times to measure how much results vary on their own (experimental error).">ชุดที่ทุกปัจจัยอยู่ระดับกลาง (Room, 2 รอบ, 1:15) ทำซ้ำ 3 ครั้ง เพื่อดูว่าผลแกว่งเองเท่าไร (ความคลาดเคลื่อนของการทดลอง)</dd></div><div><dt>Response</dt><dd data-en="What we measure to judge a condition: mainly extraction yield (dry basis), possibly also key volatiles or e-nose signal.">ค่าที่วัดเพื่อตัดสินว่าสภาวะไหนดี หลักคือ Extraction Yield (dry basis) อาจเพิ่มสารระเหยหลักหรือสัญญาณ e-nose</dd></div><div><dt>Response Surface Methodology (RSM)</dt><dd data-en="Fits an equation to all runs and draws it as a 3-D surface to see where the peak is.">สร้างสมการจากผลทุกชุด แล้ววาดเป็นพื้นผิว 3 มิติ ดูว่ายอดสูงสุดอยู่ที่สภาวะไหน</dd></div><div><dt>Interaction</dt><dd data-en="When two factors act together, e.g. high temperature helps with few blending cycles but hurts with many.">ผลร่วมของ 2 ปัจจัย เช่น อุณหภูมิสูงอาจดีเมื่อปั่นน้อยรอบ แต่แย่เมื่อปั่นหลายรอบ</dd></div><div><dt>Desirability function</dt><dd data-en="Combines several responses into one 0–1 score to find a condition good for both yield and aroma.">ใช้เมื่อมีหลาย response รวมเป็นคะแนนเดียว 0–1 เพื่อหาสภาวะที่ดีทั้ง yield และกลิ่น</dd></div><div><dt>Randomisation</dt><dd data-en="Run in random order, not table order, so drift from time, instrument warm-up or sample ageing is not mistaken for a factor effect.">สุ่มลำดับการรัน ไม่รันเรียงตามตาราง กันไม่ให้ผลจากเวลา เครื่องร้อน หรือตัวอย่างเก่าลงไปปนกับผลของปัจจัย</dd></div></dl>
+    </div>
+<details class="refs"><summary data-en="Starting references (check DOIs before citing)">เอกสารอ้างอิงเบื้องต้น (ตรวจ DOI ก่อนอ้างอิง)</summary>
+      <ol>
+        <li>Sriwichai, T., Junmahasathien, T., Sookwong, P., Potapohn, N., &amp; Sommano, S. R. (2019). Evaluation of the optimum harvesting maturity of makhwaen fruit for the perfumery industry. <i>Agriculture, 9</i>(4), 78. <a href="https://doi.org/10.3390/agriculture9040078" target="_blank" rel="noopener">doi.org/10.3390/agriculture9040078</a> <span class="note" data-en="· maturity, harvest">· ความแก่ การเก็บเกี่ยว</span></li>
+        <li>Sriwichai, T., Sookwong, P., Siddiqui, M. W., &amp; Sommano, S. R. (2019). Aromatic profiling of <i>Zanthoxylum myriacanthum</i> (makwhaen) essential oils from dried fruits using different initial drying techniques. <i>Industrial Crops and Products, 133</i>, 284–291. <a href="https://doi.org/10.1016/j.indcrop.2019.03.031" target="_blank" rel="noopener">doi.org/10.1016/j.indcrop.2019.03.031</a> <span class="note" data-en="· drying">· การทำแห้ง</span></li>
+        <li>Yu, J., Jing, N., Yang, F., Wang, S., Yan, J., Ma, Y., &amp; Wei, A. (2023). Effects of packaging and storage temperatures on the bioactive compounds and antioxidant capacity of dried <i>Zanthoxylum bungeanum</i> Maxim. during long-term storage. <i>Scientia Horticulturae, 321</i>, 112231. <a href="https://doi.org/10.1016/j.scienta.2023.112231" target="_blank" rel="noopener">doi.org/10.1016/j.scienta.2023.112231</a> <span class="note" data-en="· storage (other species)">· การเก็บรักษา (ต่าง species)</span></li>
+        <li>Feng, J., Hao, L., Zhu, H., Li, M., Liu, Y., Du, Q., Jia, L., Wang, D., &amp; Wang, C. (2024). Combining with volatilomic profiling and chemometrics to explore the volatile characteristics in five different dried <i>Zanthoxylum bungeanum</i> maxim. <i>Food Research International</i>. <a href="https://doi.org/10.1016/j.foodres.2023.113719" target="_blank" rel="noopener">doi.org/10.1016/j.foodres.2023.113719</a> <span class="note" data-en="· drying and volatiles (other species)">· การทำแห้งกับสารระเหย (ต่าง species)</span></li>
+      </ol>
+      <p class="note" data-en="Refs 3–4 are on <i>Z. bungeanum</i>: apply with care.">เรื่องที่ 3–4 ศึกษาใน <i>Z. bungeanum</i> นำมาใช้ต้องระบุข้อจำกัด</p>
+    </details>
+  </div>
+</section>
+
+<section class="band ch" id="p-stat">
+  <div class="wrap two">
+    <div>
+      <span class="kick" data-en="11 · Environment–aroma relationship">11 · ความสัมพันธ์สิ่งแวดล้อม–กลิ่น</span>
+      <h2 data-en="Three datasets, analysed together">ข้อมูล 3 ส่วน วิเคราะห์ร่วมกัน</h2>
+      <ol style="font-size:17px">
+        <li data-en="Environmental factors">Environmental factors</li>
+        <li data-en="e-nose aroma fingerprints">e-nose aroma fingerprints</li>
+        <li data-en="GC-MS volatile compound profiles">GC-MS volatile compound profiles</li>
+      </ol>
+      <p data-en="Correlation, regression or multivariate analysis, chosen to suit the data (O2).">ใช้ correlation, regression หรือ multivariate analysis ตามความเหมาะสมของข้อมูล (O2)</p>
+      <p class="note" data-en="Do not inflate the sample size with tree counts or repeated sensor measurements: n = 3 plots per elevation.">ห้ามใช้จำนวนต้นหรือจำนวนครั้งที่เซนเซอร์วัดมาเพิ่ม sample size: n = 3 plots ต่อระดับ</p>
+    </div>
+    <div>
+      <h3 style="font-size:19px" data-en="How the objectives connect">ความเชื่อมโยงของงานวิจัย</h3>
+      <table class="stack">
+        <thead><tr><th>Objective</th><th data-en="Main experiment">การทดลองหลัก</th><th data-en="Outcome">ผลลัพธ์</th></tr></thead>
+        <tbody>
+          <tr><td>O1</td><td>e-nose + HS-SPME-GC-MS</td><td data-en="Aroma fingerprints and volatile profiles of extracts from each elevation">Aroma fingerprints และ volatile profiles ของสารสกัดจากแต่ละระดับความสูง</td></tr>
+          <tr><td>O2</td><td>Environmental–aroma analysis</td><td data-en="Relationships between environmental factors and aroma">ความสัมพันธ์ระหว่างปัจจัยสิ่งแวดล้อมกับลักษณะกลิ่น</td></tr>
+          <tr><td>O3</td><td>MaB → PLE optimization</td><td data-en="Best extraction condition, extraction yield and chemical characteristics">เงื่อนไขการสกัดที่เหมาะสม Extraction Yield และ chemical characteristics</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band ch" id="p-figs" style="background:var(--panel)">
+  <div class="wrap">
+    <span class="kick" data-en="Paper plan · homework">แผนเปเปอร์ · การบ้าน</span>
+    <h2 data-en="7 figures and 4 tables">7 figures และ 4 tables</h2>
+    <p data-en="Each figure answers one objective; tables hold the exact numbers. Raw sensor data, chromatograms and pilot runs go to supplementary.">แต่ละ figure ตอบ objective หนึ่งข้อ ส่วน table เก็บตัวเลขจริง ข้อมูลดิบจากเซนเซอร์ chromatogram และผล pilot ไปไว้ใน supplementary</p>
+    <div class="figs" id="figs"></div>
+    <h3 style="margin-top:30px;font-family:Anuphan;font-size:21px" data-en="Tables">Tables</h3>
+    <table class="stack">
+      <thead><tr><th>Table</th><th data-en="Content">เนื้อหา</th><th data-en="Data used">ข้อมูลที่ใช้</th></tr></thead>
+      <tbody id="tabs"></tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+<!-- ================= PAGE 3: budget ================= -->
+<main id="budget" hidden>
+<section class="band phead ch" id="b-top">
+  <div class="wrap">
+    <span class="kick" style="color:var(--gold)" data-en="Fieldwork budget · Nan">งบประมาณเดินทางเก็บตัวอย่าง · จังหวัดน่าน</span>
+    <h1 data-en="Trip to collect makwhaen samples">ทริปเก็บตัวอย่างมะแข่น</h1>
+    <div class="bstats">
+      <div><span data-en="Budget received">งบที่ได้รับ</span><b>10,000</b><em data-en="baht">บาท</em></div>
+      <div><span data-en="Whole trip">ค่าใช้จ่ายทั้งทริป</span><b>15,572–16,072</b><em data-en="baht">บาท</em></div>
+      <div class="hl"><span data-en="Recommended extra request">ยอดที่แนะนำให้ขอเพิ่ม</span><b>6,500</b><em data-en="baht · reserve ~428">บาท · สำรองราว 428</em></div>
+    </div>
+    <p class="bwarn" data-en="⚠ Does not include food for the 3 travellers">⚠ ยังไม่รวมค่าอาหารของผู้เดินทาง 3 คน</p>
+  </div>
+</section>
+
+<section class="band ch" id="b-paid" style="background:var(--panel)">
+  <div class="wrap two" style="align-items:start">
+    <div>
+      <span class="kick" data-en="1 · Already paid">1 · จ่ายไปแล้ว</span>
+      <h2 data-en="5,422 baht paid, 4,578 left">จ่ายแล้ว 5,422 บาท เหลือ 4,578 บาท</h2>
+      <div class="spent"><i style="width:54.22%"></i></div>
+      <div class="spentl"><span data-en="Paid 5,422">จ่ายแล้ว 5,422</span><span data-en="Left 4,578">คงเหลือ 4,578</span></div>
+      <p class="note" data-en="Out of the first 10,000 baht">จากงบก้อนแรก 10,000 บาท</p>
+    </div>
+    <table class="btab"><thead><tr><th data-en="Item">รายการ</th><th data-en="Baht">บาท</th></tr></thead><tbody>
+      <tr><td data-en="Bus Bangkok–Nan, return, 3 people">ค่ารถทัวร์ กรุงเทพฯ–น่าน ไป-กลับ 3 คน</td><td>4,422</td></tr>
+      <tr><td data-en="Deposit: car hire with driver">ค่ามัดจำรถเช่าพร้อมคนขับ</td><td>1,000</td></tr>
+      <tr class="tot"><td data-en="Total paid">รวมจ่ายแล้ว</td><td>5,422</td></tr>
+    </tbody></table>
+  </div>
+</section>
+
+<section class="band ch" id="b-total">
+  <div class="wrap">
+    <span class="kick" data-en="2 · Whole trip">2 · ค่าใช้จ่ายทั้งทริป</span>
+    <h2 data-en="15,572–16,072 baht in total">รวม 15,572–16,072 บาท</h2>
+    <div class="bbar" aria-label="สัดส่วนค่าใช้จ่าย (กรณีน้ำมัน 2,000 บาท)">
+      <i style="flex:4422;background:#2a6f97" title="4,422"></i><i style="flex:5650;background:#e6c97a" title="5,650"></i><i style="flex:4000;background:#7fa65a" title="4,000"></i><i style="flex:2000;background:#c8342b" title="1,500–2,000"></i>
+    </div>
+    <div class="two" style="margin-top:18px;align-items:start">
+      <table class="btab"><thead><tr><th data-en="Item">รายการ</th><th data-en="Baht">บาท</th></tr></thead><tbody>
+        <tr><td><i class="sw" style="background:#2a6f97"></i><span data-en="Bus, 3 people, return">ค่ารถทัวร์ 3 คน ไป-กลับ</span></td><td>4,422</td></tr>
+        <tr><td><i class="sw" style="background:#e6c97a"></i><span data-en="Car hire with driver (incl. deposit)">ค่าเช่ารถพร้อมคนขับ (รวมมัดจำ)</span></td><td>5,650</td></tr>
+        <tr><td><i class="sw" style="background:#7fa65a"></i><span data-en="Lodging, 2 rooms × 2 nights">ค่าที่พักผู้เดินทาง 2 ห้อง × 2 คืน</span></td><td>4,000</td></tr>
+        <tr><td><i class="sw" style="background:#c8342b"></i><span data-en="Fuel (estimate)">ค่าน้ำมัน (ประมาณการ)</span></td><td>1,500–2,000</td></tr>
+        <tr class="tot"><td data-en="Total">รวม</td><td>15,572–16,072</td></tr>
+      </tbody></table>
+      <div class="box">
+        <h3 data-en="Driver: 5,650 baht">คนขับ: 5,650 บาท</h3>
+        <table class="btab sm"><tbody>
+          <tr><td data-en="Car hire">ค่าเช่ารถ</td><td>4,200</td></tr>
+          <tr><td data-en="Driver's food">ค่าอาหารคนขับ</td><td>450</td></tr>
+          <tr><td data-en="Driver's lodging">ค่าที่พักคนขับ</td><td>1,000</td></tr>
+          <tr class="tot"><td data-en="Total">รวม</td><td>5,650</td></tr>
+          <tr><td data-en="Less deposit paid">หักมัดจำแล้ว</td><td>−1,000</td></tr>
+          <tr class="tot"><td data-en="Still to pay">เหลือชำระ</td><td>4,650</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark ch" id="b-ask">
+  <div class="wrap two" style="align-items:center">
+    <div>
+      <span class="kick" style="color:var(--gold)" data-en="3 · Extra request">3 · ยอดที่ต้องขอเพิ่ม</span>
+      <table class="btab dk"><tbody>
+        <tr><td data-en="Whole trip (fuel 2,000)">งบทั้งหมด (กรณีน้ำมัน 2,000 บาท)</td><td>16,072</td></tr>
+        <tr><td data-en="Budget received">งบที่ได้รับแล้ว</td><td>−10,000</td></tr>
+        <tr class="tot"><td data-en="Needed">ต้องขอเพิ่ม</td><td>6,072</td></tr>
+      </tbody></table>
+    </div>
+    <div class="askbig"><span data-en="Recommended request">ยอดที่แนะนำให้ขอเพิ่ม</span><b>6,500</b><em data-en="baht · about 428 baht reserve">บาท · มีเงินสำรองราว 428 บาท</em></div>
+  </div>
+</section>
+
+<section class="band ch" id="b-note" style="background:var(--panel)">
+  <div class="wrap two" style="align-items:start">
+    <div>
+      <span class="kick" data-en="4 · Not included">4 · ยังไม่รวม</span>
+      <h2 data-en="This budget does not cover">งบนี้ยังไม่ครอบคลุม</h2>
+      <ul class="nolist">
+        <li data-en="Food for the 3 travellers">ค่าอาหารของผู้เดินทาง 3 คน</li>
+        <li data-en="Drinks and personal expenses">ค่าเครื่องดื่มและค่าใช้จ่ายส่วนตัว</li>
+        <li data-en="Emergencies during the trip">ค่าใช้จ่ายฉุกเฉินระหว่างเดินทาง</li>
+      </ul>
+    </div>
+    <div class="box foodcalc">
+      <h3 data-en="If food is added">ถ้าจะรวมค่าอาหารด้วย</h3>
+      <div class="fcrow">
+        <label><span data-en="Baht / person / day">บาท/คน/วัน</span><input type="number" id="fc-rate" min="0" step="10" value="0" inputmode="numeric"></label>
+        <label><span data-en="People">จำนวนคน</span><input type="number" id="fc-ppl" min="1" step="1" value="3" inputmode="numeric"></label>
+        <label><span data-en="Days">จำนวนวัน</span><input type="number" id="fc-days" min="1" step="1" value="3" inputmode="numeric"></label>
+      </div>
+      <div class="fcout"><div><span data-en="Food">ค่าอาหาร</span><b id="fc-food">0</b></div><div class="hl"><span data-en="Total extra request">ขอเพิ่มรวม</span><b id="fc-total">6,500</b></div></div>
+      <p class="note" data-en="Food is added on top of the recommended 6,500 baht. Set the rate and days to your plan.">ค่าอาหารบวกเพิ่มจากยอดแนะนำ 6,500 บาท ใส่อัตราและจำนวนวันตามแผนจริง</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="credits">
+  <div class="wrap">
+    <b data-en="Image credits">เครดิตภาพ</b>
+    <ul>
+      <li data-en="Cover photo, Nan sea of mist: <a href='https://travel.trueid.net/detail/aqP4e528vNd' target='_blank' rel='noopener'>TrueID Travel</a>">ภาพปก ทะเลหมอกน่าน: <a href="https://travel.trueid.net/detail/aqP4e528vNd" target="_blank" rel="noopener">TrueID Travel</a></li>
+      <li data-en="Map around Phu Fa Development Center: Map data © Google">แผนที่รอบศูนย์ภูฟ้าพัฒนาฯ: Map data © Google</li>
+      <li data-en="Globe, satellite images of Thailand and Nan, Nan locator map, and plant photos (Zanthoxylum species and makwhaen): compiled from online sources in the group's presentation slides">ลูกโลก ภาพดาวเทียมประเทศไทยและจังหวัดน่าน แผนที่ตำแหน่งจังหวัดน่าน และรูปพืช (พืชสกุล Zanthoxylum และมะแข่น): รวบรวมจากแหล่งออนไลน์ในสไลด์นำเสนอของกลุ่ม</li>
+      <li data-en="Charts and diagrams: drawn by the group from the cited data">กราฟและแผนภาพ: กลุ่มวาดขึ้นจากข้อมูลที่อ้างอิง</li>
+    </ul>
+    <p data-en="Makwhaen research project · Faculty of Science, Mahidol University">โครงงานวิจัยมะแข่น · คณะวิทยาศาสตร์ มหาวิทยาลัยมหิดล</p>
+  </div>
+</footer>
+
+
+
+<footer class="band dark" style="padding-block:28px;font-size:15px">
+  <div class="wrap" data-en="Makwhaen of Nan project · Progress presentation, December 2026">โปรเจคมะแข่นเมืองน่าน · นำเสนอความคืบหน้า ธันวาคม 2569</div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let lang='th';try{if(localStorage.getItem('mk-lang')==='en')lang='en'}catch(e){}
+const T={
+ th:{mo:['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],mm:'มม.',title:'มะแข่นเมืองน่าน',
+  imp:'นำเข้า',exp:'ส่งออก',gap:'ส่วนต่าง',yrs:[2559,2560,2561,2562,2563,2564,2565,2566,2567,2568],nan:'เมืองน่าน',bk:'บ่อเกลือ',
+  low:'700 ม.',mid:'1,000 ม.',high:'1,300 ม.',lowE:'3 plots × 3 ต้น',midE:'3 plots × 3 ต้น',highE:'3 plots × 3 ต้น',south:'ด้านรับแดด (ใต้)',north:'ด้านร่มเงา (เหนือ)',cool:'เย็นลง แสง UV มากขึ้น',sample:'ช่วงความสูงเป็นตัวอย่าง',
+  data:'ข้อมูล',shows:'แสดง',musd:'ล้าน USD'},
+ en:{mo:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],mm:'mm',title:'Makwhaen of Nan',
+  imp:'Import',exp:'Export',gap:'gap',yrs:[2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],nan:'Nan town',bk:'Bo Kluea',
+  low:'700 m',mid:'1,000 m',high:'1,300 m',lowE:'3 plots × 3 trees',midE:'3 plots × 3 trees',highE:'3 plots × 3 trees',south:'Sunny side (south)',north:'Shaded side (north)',cool:'Cooler, more UV',sample:'Elevation bands are examples',
+  data:'Data',shows:'Shows',musd:'M USD'}};
+const L=k=>T[lang][k];
+const IMP=[93.38,96.71,108.64,118.23,122.16,146.22,166.82,138.16,140.68,133.64];
+const EXP=[9.11,11.99,12.09,11.15,11.02,12.88,13.88,11.08,11.44,14.8];
+const RN=[14.3,8.8,38.7,98,170.2,134.8,213.3,291.5,206.2,59.8,15.8,12.1];
+const RB=[46,27,38,185,229,338,440,489,310,198,68,36];
+const TN=[21.8,23.9,27.1,29.1,29,28.7,27.9,27.4,27.4,26.7,24.5,21.8];
+const TB=[18,20,23,23,24,24,24,24,24,22,21,18];
+
+const FIGS=[
+ ['Fig. 1 พื้นที่ศึกษาและแผนการเก็บ','Fig. 1 Study area and sampling design','พิกัด GPS ของ plot, DEM, ขอบเขตจังหวัด','Plot GPS points, DEM, province boundary','ตำแหน่ง 9 plots ที่ 700, 1,000, 1,300 ม. รอบศูนย์ภูฟ้า พร้อมแผนผัง 3 × 3 × 3','The 9 plots at 700, 1,000 and 1,300 m around Phu Fa, with the 3 × 3 × 3 layout','map','Fig. 1. Location of the study area at the Phu Fa Development Center, Bo Kluea District, Nan Province, Thailand, showing the nine sampling plots at 700, 1,000 and 1,300 m a.s.l. Inset: location of Nan Province in Thailand.'],
+ ['Fig. 2 สภาพแวดล้อมของแต่ละระดับ','Fig. 2 Environment by elevation','อุณหภูมิ ความชื้นสัมพัทธ์ ดิน (pH ความชื้น OM) แสง/canopy ความชัน ทิศลาด','Temperature, RH, soil (pH, moisture, OM), light/canopy, slope, aspect','boxplot แต่ละปัจจัยแยกตามระดับ ยืนยันว่าแต่ละระดับต่างกันจริง','Boxplots of each factor by elevation: proves the levels differ','clim','Fig. 2. Environmental characteristics of the sampling plots at three elevations: (a) air temperature, (b) relative humidity, (c) soil pH, moisture and organic matter, and (d) light intensity and canopy cover. Values are plot means (n = 3 plots per elevation).'],
+ ['Fig. 3 Optimization MaB → PLE','Fig. 3 MaB → PLE optimisation','Extraction yield จากชุด pilot: MaB (อุณหภูมิ รอบปั่น อัตราส่วน) และ PLE (อุณหภูมิ ความดัน)','Extraction yield from pilot runs: MaB (temperature, blending cycles, ratio) and PLE (temperature, pressure)','ผลของเงื่อนไขสกัดต่อ yield เช่น response surface หรือ main-effect plot','Effect of extraction conditions on yield, e.g. response surface or main-effect plot','scatter','Fig. 3. Effects of extraction conditions on the yield of Makwhaen fruit extracts: (a) response surfaces of MaB (temperature, blending cycles and solvent-to-solid ratio; Box–Behnken design) and (b) PLE of the MaB residue (temperature × pressure; 3² full factorial design).'],
+ ['Fig. 4 Aroma fingerprint (e-nose)','Fig. 4 Aroma fingerprints (e-nose)','สัญญาณเซนเซอร์ e-nose ของ MaB และ PLE fraction','e-nose sensor responses of MaB and PLE fractions','radar plot + PCA ของเซนเซอร์ ระบายสีตามระดับความสูง แยก MaB/PLE','Sensor radar plot + PCA, coloured by elevation, split by MaB/PLE','pca','Fig. 4. Aroma fingerprints of MaB and PLE extracts of Makwhaen fruits from three elevations obtained by electronic nose: (a) radar plots of sensor responses and (b) principal component analysis (PCA) score plot.'],
+ ['Fig. 5 สารระเหยหลัก','Fig. 5 Major volatiles','% พื้นที่พีคจาก HS-SPME-GC-MS','HS-SPME-GC-MS relative peak area (%)','stacked bar สารหลักของแต่ละระดับความสูง × fraction','Stacked bars of main volatiles for each elevation × fraction','stack','Fig. 5. Relative abundance (%) of the major volatile compounds in MaB and PLE extracts of Makwhaen fruits from three elevations, determined by HS-SPME-GC-MS.'],
+ ['Fig. 6 Heatmap สารระเหย','Fig. 6 Volatile heatmap','% พื้นที่พีคทุกสาร ทุก pooled sample','All compounds × all pooled samples','heatmap + HCA ดูว่าตัวอย่างจับกลุ่มตามความสูงหรือตาม fraction','Heatmap with HCA: do samples cluster by elevation or by fraction?','heat','Fig. 6. Heatmap with hierarchical cluster analysis (HCA) of volatile compounds in Makwhaen fruit extracts, grouped by elevation and extraction fraction.'],
+ ['Fig. 7 สิ่งแวดล้อม → กลิ่น','Fig. 7 Environment → aroma','ปัจจัยสิ่งแวดล้อม + e-nose + GC-MS','Environmental factors + e-nose + GC-MS','correlation heatmap หรือ multivariate plot ว่าปัจจัยไหนสัมพันธ์กับกลิ่นไหน (ตอบ O2)','Correlation heatmap or multivariate plot: which factor relates to which aroma (answers O2)','rda','Fig. 7. Relationships between environmental factors and the aroma characteristics of Makwhaen fruit extracts: correlation heatmap (or multivariate ordination) of environmental variables, e-nose responses and key volatile compounds.'],
+ ['Supplementary','Supplementary','ข้อมูลรายต้น, สัญญาณเซนเซอร์ดิบ, GC-MS chromatogram, ผล pilot','Per-tree records, raw sensor data, GC-MS chromatograms, pilot runs','ข้อมูลดิบที่ไม่ต้องอยู่ในเนื้อเปเปอร์ แต่ผู้อ่านตรวจสอบได้','Raw data that reviewers can check, kept out of the main text','supp','Fig. S1. Representative total ion chromatograms (TIC) of MaB and PLE extracts. Table S1. Raw e-nose sensor responses. Table S2. Pilot extraction runs and yields.']];
+const TABS=[
+ ['Table 1','ลักษณะ plot: รหัส พิกัด ความสูง ความชัน ทิศลาด อุณหภูมิ ความชื้นสัมพัทธ์ แสง/canopy','Plot characteristics: code, coordinates, elevation, slope, aspect, temperature, RH, light/canopy','GPS, DEM, เครื่องวัดภาคสนาม','GPS, DEM, field meters','Table 1. Geographic and microclimatic characteristics of the sampling plots at three elevations at the Phu Fa Development Center, Nan Province, Thailand.'],
+ ['Table 2','สมบัติดินของแต่ละ plot และระดับ (ค่าเฉลี่ย ± SD)','Soil properties per plot and elevation (mean ± SD)','pH, moisture, organic matter','pH, moisture, organic matter','Table 2. Soil properties (pH, moisture and organic matter) of the sampling plots at three elevations (mean ± SD, n = 3 plots).'],
+ ['Table 3','เงื่อนไขการสกัดและ Extraction Yield: ชุด pilot และ Main experiment แยก MaB/PLE fraction','Extraction conditions and yield: pilot runs and main experiment, by MaB/PLE fraction','น้ำหนักวัตถุดิบและสารสกัด','Raw material and extract weights','Table 3. Experimental design and extraction yields (dry basis) of the sequential MaB–PLE extraction of Makwhaen fruits in the pilot optimisation and the main experiment.'],
+ ['Table 4','สารระเหยที่พบ: RT, RI (คำนวณ/อ้างอิง), ชื่อสาร, % พื้นที่ แยกระดับและ fraction, วิธีระบุ','Volatiles identified: RT, RI (calc./lit.), compound, % area by elevation and fraction, ID method','HS-SPME-GC-MS','HS-SPME-GC-MS','Table 4. Volatile compounds identified in MaB and PLE extracts of Makwhaen fruits from three elevations by HS-SPME-GC-MS.']];
+const thumb=t=>{const g={
+ map:`<path d="M10 80 L40 30 L60 55 L80 20 L110 70 L150 40 L190 80Z" fill="#9db8a5"/><path d="M40 30 L50 45 L35 50Z M80 20 L92 40 L76 44Z" fill="#6f9a7c"/><circle cx="55" cy="62" r="5" fill="#2a6f97"/><circle cx="95" cy="48" r="5" fill="#e9c46a"/><circle cx="140" cy="46" r="5" fill="#c8342b"/><rect x="164" y="8" width="26" height="34" fill="none" stroke="#56635b"/>`,
+ clim:[...Array(12)].map((_,i)=>`<rect x="${12+i*15}" y="${86-RB[i]/7}" width="9" height="${RB[i]/7}" fill="#6fb3d9"/>`).join('')+`<path d="${TB.map((v,i)=>`${i?'L':'M'}${16+i*15} ${90-(v-14)*5}`).join('')}" stroke="#c8342b" stroke-width="2.5" fill="none"/>`,
+ stack:[0,1,2].map(i=>{const x=30+i*55;return `<rect x="${x}" y="14" width="34" height="${30-i*4}" fill="#4f8a3c"/><rect x="${x}" y="${44-i*4}" width="34" height="${22+i*6}" fill="#e9c46a"/><rect x="${x}" y="${66+i*2}" width="34" height="${20-i*2}" fill="#8a6a3c"/>`}).join(''),
+ heat:(()=>{let s='',k=3;for(let r=0;r<6;r++)for(let c=0;c<10;c++){k=k*16807%2147483647;const v=(k%100)/100;s+=`<rect x="${40+c*15}" y="${8+r*13}" width="14" height="12" fill="${v>.5?'#c8342b':'#2a6f97'}" opacity="${(.25+Math.abs(v-.5)*1.4).toFixed(2)}"/>`}return s+`<path d="M8 14h10v26h10M18 27h0M8 53h14v26h6M22 66h0" stroke="#56635b" fill="none"/>`})(),
+ scatter:[[30,70],[45,66],[60,62],[80,55],[95,50],[110,46],[130,38],[150,32],[165,30]].map(([x,y],i)=>`<circle cx="${x}" cy="${y+(i%2?5:-4)}" r="4" fill="${i<3?'#2a6f97':i<6?'#e9c46a':'#c8342b'}"/>`).join('')+`<path d="M24 74 L172 26" stroke="#56635b" stroke-dasharray="4 3"/>`,
+ pca:`<path d="M100 8v80M20 48h160" stroke="#9aa59e"/>`+[[60,30,'#2a6f97'],[66,40,'#2a6f97'],[55,36,'#2a6f97'],[100,58,'#e9c46a'],[108,52,'#e9c46a'],[94,62,'#e9c46a'],[140,30,'#c8342b'],[150,38,'#c8342b'],[146,26,'#c8342b']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="4" fill="${c}"/>`).join('')+`<path d="M100 48 L160 18 M100 48 L50 20" stroke="#16201b" stroke-width="1.5"/>`,
+ supp:`<path d="M20 70 L40 70 L45 30 L50 70 L80 70 L85 50 L90 70 L120 70 L124 20 L128 70 L180 70" stroke="#2a6f97" fill="none" stroke-width="1.5"/><path d="M20 80h160" stroke="#9aa59e"/>`,
+ rda:(()=>{let s='';const v=[.8,-.6,.4,-.2,.7,.5,-.7,.1,.3,-.5,.6,-.3,.2,.9,-.4,.5];for(let r=0;r<4;r++)for(let c=0;c<4;c++){const x=v[r*4+c];s+=`<rect x="${50+c*26}" y="${8+r*20}" width="25" height="19" fill="${x>0?'#c8342b':'#2a6f97'}" opacity="${(.2+Math.abs(x)*.8).toFixed(2)}"/>`}return s})()}[t];
+ return `<svg viewBox="0 0 200 96" aria-hidden="true">${g}</svg>`};
+
+
+
+
+/* land-use donut */
+{const D=[[55.73,'#d9e4b8','พื้นที่เกษตรกรรม','Agriculture'],[32.63,'#7fa65a','พื้นที่ป่าไม้','Forest'],[5.84,'#f2b46b','ชุมชนและสิ่งปลูกสร้าง','Built-up'],[2.92,'#2bb3c0','แหล่งน้ำ','Water'],[2.87,'#e8707a','อื่น ๆ','Other']];
+ const dn=$('#landdonut'),lg=$('#landlgd');window.drawLand=()=>{let a=-Math.PI/2,g='';const R=54,r=30,c=60;
+ D.forEach(([v,col,th,en])=>{const b=a+v/100*Math.PI*2,lf=b-a>Math.PI?1:0,P=(t,q)=>`${(c+q*Math.cos(t)).toFixed(2)} ${(c+q*Math.sin(t)).toFixed(2)}`;
+ g+=`<path d="M${P(a,R)} A${R} ${R} 0 ${lf} 1 ${P(b,R)} L${P(b,r)} A${r} ${r} 0 ${lf} 0 ${P(a,r)}Z" fill="${col}" data-tip="${lang==='en'?en:th} ${v}%"/>`;a=b});dn.innerHTML=g;
+ lg.innerHTML=D.map(([v,col,th,en])=>`<li><i style="background:${col}"></i>${lang==='en'?en:th}<b>${v}%</b></li>`).join('')};}
+
+/* env checklist */
+{const K='mk-env',boxes=$$('.envchk input');let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+ const cnt=()=>{$('#envcount').textContent=boxes.filter(b=>b.checked).length+' / '+boxes.length};
+ boxes.forEach(b=>{b.checked=!!st[b.dataset.k];b.addEventListener('change',()=>{st[b.dataset.k]=b.checked;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}cnt()})});cnt();}
+
+/* food calculator */
+{const f=n=>Math.round(n).toLocaleString('en-US'),g=id=>Math.max(0,+$('#'+id).value||0);
+ const calc=()=>{const food=g('fc-rate')*g('fc-ppl')*g('fc-days');$('#fc-food').textContent=f(food);$('#fc-total').textContent=f(6500+food)};
+ ['fc-rate','fc-ppl','fc-days'].forEach(id=>$('#'+id).addEventListener('input',calc));calc();}
+const lineChart=(svg,xs,series,o)=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const sm=W<520;
+  const m={l:44,r:sm?14:140,t:18,b:32},iw=W-m.l-m.r,ih=H-m.t-m.b;const x=i=>m.l+i*iw/(xs.length-1),y=v=>m.t+ih-(v-o.min)/(o.max-o.min)*ih;
+  let g='';o.ticks.forEach(v=>{g+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".14"/><text x="${m.l-8}" y="${y(v)+5}" text-anchor="end" font-size="13" fill="currentColor" opacity=".7">${v}</text>`});
+  xs.forEach((t,i)=>{if(sm&&i%2)return;g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="13" fill="currentColor" opacity=".7">${t}</text>`});
+  series.forEach(s=>{g+=`<path d="${s.v.map((v,i)=>`${i?'L':'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join('')}" fill="none" stroke="${s.c}" stroke-width="3"/>`+s.v.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="${s.c}"/><circle cx="${x(i)}" cy="${y(v)}" r="12" fill="transparent" data-tip="${xs[i]} · ${s.name}: ${v} ${o.unit||''}"/>`).join('');
+    const lv=s.v[s.v.length-1];g+=sm?`<text x="${m.l+6}" y="${y(s.lab)-6}" font-size="14" font-weight="600" fill="${s.c}">${s.name}</text>`:`<text x="${x(xs.length-1)+8}" y="${y(lv)+5}" font-size="14" font-weight="600" fill="${s.c}">${s.name} ${lv}</text>`});
+  svg.style.color=getComputedStyle(svg.parentElement).color;svg.innerHTML=(o.pre?o.pre(x,y,sm):'')+g;};
+const trade=$('#tradefig'),temp=$('#tempfig'),mt=$('#mtnfig');
+const drawTrade=()=>lineChart(trade,L('yrs'),[{v:IMP,c:'#e9c46a',name:L('imp'),lab:155},{v:EXP,c:'#8fc7a6',name:L('exp'),lab:32}],{min:0,max:180,ticks:[0,60,120,180],unit:L('musd'),
+  pre:(x,y)=>{const i=9,g=(IMP[i]-EXP[i]).toFixed(1);return `<line x1="${x(i)}" x2="${x(i)}" y1="${y(IMP[i])+6}" y2="${y(EXP[i])-6}" stroke="currentColor" stroke-dasharray="4 4" opacity=".6"/><text x="${x(i)-10}" y="${(y(IMP[i])+y(EXP[i]))/2}" text-anchor="end" font-size="14" fill="currentColor">${L('gap')} ${g} M USD</text>`}});
+const drawTemp=()=>lineChart(temp,L('mo'),[{v:TN,c:'#2a6f97',name:L('nan'),lab:29.5},{v:TB,c:'#c8342b',name:L('bk'),lab:16.5}],{min:14,max:32,ticks:[14,20,26,32],unit:'°C'});
+
+/* elevation transect: 3 bands, trees on both slopes */
+const drawMt=()=>{const W=mt.clientWidth,H=mt.clientHeight;if(!W)return;const sm=W<560;
+  const M=sm?58:150,MW=W-M,base=H-34,top=46,cx=M+MW*.5,hY=t=>base-(base-top)*t,X=t=>M+t*MW;
+  const prof=t=>Math.pow(1-Math.abs(t-.5)*2,1.25);
+  let d=`M${M} ${base}`;for(let i=0;i<=60;i++){const t=i/60;d+=` L${X(t).toFixed(1)} ${hY(prof(t)).toFixed(1)}`}d+=` L${W} ${H} L${M} ${H}Z`;
+  let sh=`M${cx} ${top}`;for(let i=30;i<=60;i++){const t=i/60;sh+=` L${X(t).toFixed(1)} ${hY(prof(t)).toFixed(1)}`}sh+=` L${W} ${H} L${cx} ${H}Z`;
+  const bands=[[.0,.33,'#2a6f97',L('low'),L('lowE')],[.33,.66,'#e9c46a',L('mid'),L('midE')],[.66,1,'#c8342b',L('high'),L('highE')]];
+  let g=`<defs><clipPath id="mclip"><path d="${d}"/></clipPath></defs><path d="${d}" fill="#45503f"/><path d="${sh}" fill="#26342a"/>`;
+  bands.forEach(([a,b,c])=>{g+=`<rect x="${M}" y="${hY(b)}" width="${MW}" height="${hY(a)-hY(b)}" fill="${c}" opacity=".22" clip-path="url(#mclip)"/><line x1="0" x2="${W}" y1="${hY(b)}" y2="${hY(b)}" stroke="${c}" stroke-dasharray="5 5" opacity=".8"/>`});
+  bands.forEach(([a,b,c,n,e])=>{const ym=(hY(a)+hY(b))/2;g+=`<rect x="0" y="${ym-16}" width="5" height="32" fill="${c}"/><text x="12" y="${sm?ym+5:ym-3}" font-size="15" font-weight="700" fill="currentColor">${n}</text>${sm?'':`<text x="12" y="${ym+16}" font-size="13" fill="currentColor" opacity=".75">${e}</text>`}`;
+    {const tt=a+(b-a)*.25,sp=Math.max((1-Math.pow(tt,1/1.25))/2*.62*MW,38);[-1,0,1].forEach(f=>{const x=X(.5)+f*sp,yy=hY(tt);
+      g+=`<rect x="${x-17}" y="${yy-10}" width="34" height="16" fill="#4f8a3c" opacity=".75" rx="4"/>`+[-9,0,9].map(dx=>`<circle cx="${x+dx}" cy="${yy-2}" r="3.8" fill="#c8342b" stroke="#fff" stroke-width="1.3"/>`).join('')})}});
+  g+=`<circle cx="${W-36}" cy="28" r="14" fill="#f2c522"/><text x="${W-58}" y="33" text-anchor="end" font-size="14" fill="currentColor">${sm?'':L('cool')+' ↑'}</text>`;
+  
+  mt.style.color=getComputedStyle(mt.parentElement).color;mt.innerHTML=g;};
+
+const drawHtml=()=>{const mo=L('mo');
+  $('#rain').innerHTML=RN.map((v,i)=>`<div class="m" data-tip="${mo[i]}: ${L('nan')} ${v} / ${L('bk')} ${RB[i]} ${L('mm')}"><i style="height:${(v/500*100).toFixed(1)}%"></i><i style="height:${(RB[i]/500*100).toFixed(1)}%"></i></div>`).join('');
+  $('#months').innerHTML=mo.map(m=>`<span>${m}</span>`).join('');
+  const en=lang==='en';
+  $('#figs').innerHTML=FIGS.map(f=>`<div class="fc">${thumb(f[6])}<b>${en?f[1]:f[0]}</b><span class="k"><em>${L('data')}:</em> ${en?f[3]:f[2]}</span><span class="d"><em style="font-style:normal;font-weight:600">${L('shows')}:</em> ${en?f[5]:f[4]}</span><span class="cap">${f[7]}</span></div>`).join('');
+  $('#tabs').innerHTML=TABS.map(t=>`<tr><td>${t[0]}</td><td>${en?t[2]:t[1]}<span class="cap">${t[5]}</span></td><td>${en?t[4]:t[3]}</td></tr>`).join('');};
+const relabel=()=>$$('.stack td').forEach(c=>{let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''});
+const barTips=()=>$$('.gdpbar i,.fbar i').forEach(e=>{const t=e.textContent.trim()||e.dataset[lang==='en'?'te':'tt'];if(t)e.dataset.tip=t});
+const drawAll=()=>{drawLand();drawTrade();drawTemp();drawMt();drawHtml();relabel();barTips()};
+
+/* tooltip */
+const tip=document.createElement('div');tip.id='tip';tip.setAttribute('role','tooltip');document.body.append(tip);
+const tipAt=(e,t)=>{tip.textContent=t;tip.classList.add('on');const r=tip.getBoundingClientRect();let x=e.clientX+14,y=e.clientY-r.height-12;if(x+r.width>innerWidth-8)x=e.clientX-r.width-14;if(y<8)y=e.clientY+18;tip.style.left=Math.max(8,x)+'px';tip.style.top=y+'px'};
+const tipEv=e=>{const t=e.target.closest&&e.target.closest('[data-tip]');t?tipAt(e,t.dataset.tip):tip.classList.remove('on')};
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse')tipEv(e)},{passive:true});
+addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')tipEv(e)},{passive:true});
+addEventListener('scroll',()=>tip.classList.remove('on'),{passive:true});
+const ro=new ResizeObserver(()=>{drawTrade();drawTemp();drawMt()});[trade,temp,mt].forEach(e=>ro.observe(e));
+
+const els=$$('[data-en]');els.forEach(e=>{e.dataset.th=e.innerHTML});
+const setLang=l=>{lang=l;document.documentElement.lang=l;document.title=L('title');
+  els.forEach(e=>{e.innerHTML=l==='en'?e.dataset.en:e.dataset.th});
+  $('#l-th').setAttribute('aria-pressed',l==='th');$('#l-en').setAttribute('aria-pressed',l==='en');
+  try{localStorage.setItem('mk-lang',l)}catch(e){}drawAll();};
+$('#l-th').addEventListener('click',()=>setLang('th'));$('#l-en').addEventListener('click',()=>setLang('en'));
+
+let chaps=[],cur=0;const pn=$('#pn');const upd=()=>{pn.textContent=(cur+1)+' / '+chaps.length};
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cur=chaps.indexOf(e.target);upd()}})},{rootMargin:'-45% 0px -50% 0px'});
+const go=d=>{const i=Math.max(0,Math.min(chaps.length-1,cur+d));chaps[i].scrollIntoView({behavior:'smooth'});cur=i;upd()};
+$('#pv').addEventListener('click',()=>go(-1));$('#nx').addEventListener('click',()=>go(1));
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,dialog'))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}});
+
+const tabs={home:$('#t-home'),academic:$('#t-academic'),budget:$('#t-budget')};
+const show=()=>{const h=location.hash.slice(1);const k=h==='academic'||h.startsWith('p-')?'academic':h==='budget'||h.startsWith('b-')?'budget':'home';
+  for(const n in tabs){const on=n===k;$('#'+n).hidden=!on;on?tabs[n].setAttribute('aria-current','page'):tabs[n].removeAttribute('aria-current')}
+  chaps.forEach(c=>io.unobserve(c));chaps=$$('#'+k+' .ch');chaps.forEach(c=>io.observe(c));cur=0;upd();drawAll();
+  const t=h&&!['home','academic','budget'].includes(h)?document.getElementById(h):null;t?t.scrollIntoView():window.scrollTo(0,0);};
+/* lightbox */
+{const lb=$('#lb'),box=$('#lbbox'),stage=$('#lbstage'),pct=$('#lbpct');let z=1,r=0,tx=0,ty=0,drag=null;
+ const ap=()=>{box.style.transform=`translate(${tx}px,${ty}px) scale(${z}) rotate(${r}deg)`;pct.textContent=Math.round(z*100)+'%'};
+ const zoom=f=>{z=Math.min(8,Math.max(.5,z*f));ap()},fit=()=>{z=1;r=0;tx=ty=0;ap()};
+ const bgOf=el=>{for(let p=el;p&&p!==document.documentElement;p=p.parentElement){const c=getComputedStyle(p).backgroundColor;if(c&&c!=='rgba(0, 0, 0, 0)'&&c!=='transparent')return c}return getComputedStyle(document.body).backgroundColor};
+ const openLb=el=>{const c=el.cloneNode(true);c.removeAttribute('id');box.className='';box.style.background='';box.style.color='';box.innerHTML='';
+  if(el.tagName!=='IMG'){box.className='sv';box.style.background=bgOf(el);box.style.color=getComputedStyle(el).color;c.querySelectorAll('.zbtn').forEach(b=>b.remove());
+   if(el instanceof SVGElement){const W=el.clientWidth,H=el.clientHeight;if(!c.getAttribute('viewBox'))c.setAttribute('viewBox',`0 0 ${W} ${H}`);c.removeAttribute('class');c.style.cssText='';c.style.width=`min(88vw, calc((100dvh - 140px) * ${(W/H).toFixed(3)}))`;}
+   else{c.style.width=el.offsetWidth+'px';c.style.margin='0';c.style.border='0'}}
+  else c.removeAttribute('class');
+  box.append(c);$('#lbcap').textContent=el.getAttribute('alt')||el.getAttribute('aria-label')||(el.querySelector&&el.querySelector('h4')?.textContent)||'';fit();lb.append(tip);lb.showModal()};
+ $$('main img').forEach(i=>{i.classList.add('zoomable');i.tabIndex=0;i.addEventListener('click',()=>openLb(i));i.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(i)}})});
+ [[trade,trade.parentElement,''],[temp,temp.parentElement,''],[mt,mt.parentElement,'br'],[$('#landdonut'),$('#landdonut').closest('.thland'),''],[$('#rain').closest('.pc'),$('#rain').closest('.pc'),'']].forEach(([t,host,cl])=>{const b=document.createElement('button');b.type='button';b.className='zbtn '+cl;b.textContent='⤢';b.title='ขยาย';b.setAttribute('aria-label','ขยายภาพ');b.addEventListener('click',()=>openLb(t));host.append(b)});
+ lb.querySelector('.lbbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.z;if(k==='in')zoom(1.25);else if(k==='out')zoom(.8);else if(k==='fit')fit();else if(k==='rot'){r=(r+90)%360;ap()}else lb.close()});
+ stage.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15)},{passive:false});
+ stage.addEventListener('pointerdown',e=>{if(e.button)return;drag={sx:e.clientX,sy:e.clientY,ox:tx,oy:ty,t:e.target,m:false};stage.setPointerCapture(e.pointerId);box.style.transition='none'});
+ stage.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;if(Math.abs(dx)+Math.abs(dy)>4)drag.m=true;if(drag.m){tx=drag.ox+dx;ty=drag.oy+dy;ap()}});
+ stage.addEventListener('pointerup',()=>{if(!drag)return;box.style.transition='';if(!drag.m&&drag.t===stage)lb.close();drag=null});
+ lb.addEventListener('keydown',e=>{if(e.key==='+'||e.key==='=')zoom(1.25);else if(e.key==='-')zoom(.8);else if(e.key==='0')fit()});
+ lb.addEventListener('close',()=>{document.body.append(tip);tip.classList.remove('on')});
+ const lens=document.createElement('div');lens.id='lens';lens.setAttribute('aria-hidden','true');document.body.append(lens);const Z=2.2;
+ addEventListener('pointermove',e=>{const i=e.pointerType==='mouse'&&!lb.open&&e.target.closest&&e.target.closest('main img');if(!i||!i.naturalWidth){lens.classList.remove('on');return}
+  const b=i.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,nw=i.naturalWidth,nh=i.naturalHeight;let dw=b.width,dh=b.height;
+  if(getComputedStyle(i).objectFit==='cover'){const s=Math.max(b.width/nw,b.height/nh);dw=nw*s;dh=nh*s}const ox=(b.width-dw)/2,oy=(b.height-dh)/2;
+  const cs=getComputedStyle(i);lens.style.left=b.left+'px';lens.style.top=b.top+'px';lens.style.width=b.width+'px';lens.style.height=b.height+'px';lens.style.borderRadius=cs.borderRadius;lens.style.backgroundColor=bgOf(i);lens.style.backgroundImage=`url("${i.currentSrc||i.src}")`;lens.style.backgroundSize=`${dw*Z}px ${dh*Z}px`;lens.style.backgroundPosition=`${x-(x-ox)*Z}px ${y-(y-oy)*Z}px`;lens.classList.add('on')},{passive:true});
+ addEventListener('scroll',()=>lens.classList.remove('on'),{passive:true});
+ lb.addEventListener('close',()=>lens.classList.remove('on'));}
+
+addEventListener('hashchange',show);
+setLang(lang);show();
+}
+</script>
+</body>
+</html>
