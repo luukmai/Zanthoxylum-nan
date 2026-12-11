@@ -85,7 +85,7 @@ th{font-family:Anuphan;font-weight:600;background:var(--panel)}
   <div class="lang" role="group" aria-label="ภาษา / Language"><button type="button" id="l-th" aria-pressed="true">ไทย</button><button type="button" id="l-en" aria-pressed="false">EN</button></div>
 </nav>
 <dialog id="lb" aria-label="ดูภาพขยาย"><div class="lbbar"><span id="lbcap"></span><button type="button" data-z="out" aria-label="ซูมออก" title="ซูมออก">−</button><span id="lbpct">100%</span><button type="button" data-z="in" aria-label="ซูมเข้า" title="ซูมเข้า">+</button><button type="button" data-z="fit" aria-label="พอดีจอ" title="พอดีจอ">⤢</button><button type="button" data-z="rot" aria-label="หมุน" title="หมุน">⟳</button><button type="button" data-z="x" aria-label="ปิด" title="ปิด">✕</button></div><div class="lbstage" id="lbstage"><div id="lbbox"></div></div></dialog>
-<div class="pager" aria-label="เลื่อนทีละบท"><button type="button" id="pv" aria-label="บทก่อนหน้า">‹</button><span id="pn">1 / 1</span><button type="button" id="nx" aria-label="บทถัดไป">›</button></div>
+<div class="pager" aria-label="เลื่อนทีละบท"><button type="button" id="pv" aria-label="หัวข้อก่อนหน้า" title="หัวข้อก่อนหน้า"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="pn">1 / 1</span><button type="button" id="nx" aria-label="หัวข้อถัดไป" title="หัวข้อถัดไป"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 
 <!-- ================= PAGE 1: story 1–7 ================= -->
 <main id="home">
@@ -290,7 +290,7 @@ th{font-family:Anuphan;font-weight:600;background:var(--panel)}
 .pager span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:7.5em;max-width:12em;padding:0 6px;line-height:1.15}
 .pager span b{font:600 12px Inter,sans-serif;color:var(--gold);letter-spacing:.04em}
 .pager span i{font-style:normal;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.pager button{transition:transform .15s,opacity .15s}.pager button:hover{transform:scale(1.07)}.pager button:active{transform:scale(.94)}.pager button:disabled{opacity:.35;cursor:default;transform:none}
+.pager button{display:grid;place-items:center;transition:transform .15s,opacity .15s}.pager button:hover{transform:scale(1.07)}.pager button:active{transform:scale(.94)}.pager button:disabled{opacity:.35;cursor:default;transform:none}
 @media(max-width:520px){.pager span{min-width:5.5em;max-width:8em}}
 /* ===== polish layer ===== */
 .hero{background-color:#0a1a12}
@@ -1002,14 +1002,11 @@ const setLang=l=>{lang=l;document.documentElement.lang=l;document.title=L('title
   try{localStorage.setItem('mk-lang',l)}catch(e){}drawAll();};
 $('#l-th').addEventListener('click',()=>setLang('th'));$('#l-en').addEventListener('click',()=>setLang('en'));
 
-let chaps=[],cur=0;const pn=$('#pn');const upd=()=>{const c=chaps[cur];const k=c&&c.querySelector('.kick');let t=k?k.textContent.replace(/^\s*\d+\s*·\s*/,'').trim():(lang==='en'?'Cover':'หน้าปก');pn.innerHTML=`<b>${cur+1}/${chaps.length}</b><i>${t}</i>`;pn.title=t;$('#pv').disabled=cur===0&&scrollY<8;};
+let chaps=[],cur=0;const pn=$('#pn');const upd=()=>{const c=chaps[cur];const k=c&&c.querySelector('.kick');let t=k?k.textContent.replace(/^\s*\d+\s*·\s*/,'').trim():(lang==='en'?'Cover':'หน้าปก');pn.innerHTML=`<b>${cur+1}/${chaps.length}</b><i>${t}</i>`;pn.title=t;$('#pv').disabled=cur===0&&scrollY<8;$('#nx').disabled=cur===chaps.length-1;};
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cur=chaps.indexOf(e.target);upd()}})},{rootMargin:'-45% 0px -50% 0px'});
 const showAll=el=>{if(!el)return;el.querySelectorAll('.rv').forEach(x=>x.classList.add('in'));el.querySelectorAll('.pre').forEach(x=>x.classList.remove('pre'));if(el.classList.contains('rv'))el.classList.add('in')};
 const navH=()=>($('.nav')?.offsetHeight||0);
-const go=d=>{const c=chaps[cur];if(c){const r=c.getBoundingClientRect(),vh=innerHeight,top=navH();
-   if(d>0&&r.bottom>vh+120){showAll(c);scrollBy({top:Math.min(r.bottom-vh+24,(vh-top)*.85),behavior:'smooth'});return}
-   if(d<0&&r.top<top-120){showAll(c);scrollBy({top:-Math.min(top-r.top,(vh-top)*.85),behavior:'smooth'});return}}
-  const i=Math.max(0,Math.min(chaps.length-1,cur+d));showAll(chaps[i]);chaps[i].scrollIntoView({behavior:'smooth'});cur=i;upd()};
+const go=d=>{const i=Math.max(0,Math.min(chaps.length-1,cur+d));showAll(chaps[i]);chaps[i].scrollIntoView({behavior:'smooth'});cur=i;upd()};
 $('#pv').addEventListener('click',()=>go(-1));$('#nx').addEventListener('click',()=>go(1));
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,dialog'))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}});
 
