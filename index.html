@@ -292,6 +292,12 @@ th{font-family:Anuphan;font-weight:600;background:var(--panel)}
 .pager span i{font-style:normal;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .pager button{display:grid;place-items:center;transition:transform .15s,opacity .15s}.pager button:hover{transform:scale(1.07)}.pager button:active{transform:scale(.94)}.pager button:disabled{opacity:.35;cursor:default;transform:none}
 @media(max-width:520px){.pager span{min-width:5.5em;max-width:8em}}
+
+.band.ch:not(.hero){min-height:calc(100svh - var(--navh,60px));display:flex;flex-direction:column;justify-content:center;padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(36px,5vw,64px);box-sizing:border-box}
+.band.ch>.wrap{width:100%}
+.cont .kick{opacity:.85}
+html{scroll-snap-type:y proximity}.ch{scroll-snap-align:start}
+.thmap{min-height:clamp(280px,42vh,420px)!important}
 /* ===== polish layer ===== */
 .hero{background-color:#0a1a12}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,20,14,.9) 0%,rgba(8,20,14,.72) 34%,rgba(8,20,14,.12) 60%,rgba(8,20,14,.05) 70%,rgba(6,16,11,.85) 100%)}
@@ -300,13 +306,12 @@ th{font-family:Anuphan;font-weight:600;background:var(--panel)}
 .hero .ht>*,.hero .hw{animation:heroin .9s cubic-bezier(.2,.7,.2,1) both}.hero .hk{animation-delay:.1s}.hero .ttl{animation-delay:.25s}.hero .sub{animation-delay:.45s}.hero .chap{animation-delay:.6s}.hero .hw{animation-delay:.75s}
 @keyframes heroin{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 .nav{background:rgba(10,26,18,.78);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid rgba(230,201,122,.14);transition:padding .25s,background .25s}
-.nav.sc{padding-top:4px;padding-bottom:4px;background:rgba(10,26,18,.9)}
+.nav.scrolled{padding-top:4px;padding-bottom:4px;background:rgba(10,26,18,.9)}
 .nav a{transition:background .2s,color .2s}.nav a:not([aria-current]):hover{background:rgba(255,255,255,.08)}
 #prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--gold),#f3e3b0);z-index:30;pointer-events:none}
 .box,.pc,.thland,.sc,.minis div,.spp2 figure,.fc,.envchk,.refs,.gapcard,.gap>div,.ladder,.bot2,.foodcalc{border-color:transparent!important;box-shadow:0 1px 2px rgba(14,34,24,.05),0 10px 28px -8px rgba(14,34,24,.16);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
 .box:hover,.pc:hover,.sc:hover,.spp2 figure:hover,.fc:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(14,34,24,.06),0 18px 40px -10px rgba(14,34,24,.24)}
 .gap>div.miss{border:2px dashed var(--berry)!important;box-shadow:none}
-.band{padding-top:clamp(56px,8vw,128px);padding-bottom:clamp(56px,8vw,128px)}
 h2{letter-spacing:-.01em}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
@@ -1050,7 +1055,7 @@ const show=()=>{const h=location.hash.slice(1);const k=h==='academic'||h.startsW
 }
 {const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const prog=document.createElement('div');prog.id='prog';document.body.append(prog);const nav=$('.nav');
- const onS=()=>{const h=document.documentElement,mx=h.scrollHeight-innerHeight;prog.style.transform=`scaleX(${mx>0?scrollY/mx:0})`;nav&&nav.classList.toggle('sc',scrollY>40)};addEventListener('scroll',onS,{passive:true});onS();
+ const onS=()=>{const h=document.documentElement,mx=h.scrollHeight-innerHeight;prog.style.transform=`scaleX(${mx>0?scrollY/mx:0})`;nav&&nav.classList.toggle('scrolled',scrollY>40)};addEventListener('scroll',onS,{passive:true});onS();
  if(!RM){
   const sel='.band h2,.band .kick,.band>.wrap>p,.box,.pc,.thland,.sc,.minis>div,.spp2 figure,.fc,.envchk,.gap>div,.factors>div,.qs>div,.obj>div,.bstats>div,.btab,.askbig,.flow,.sppkey,.ours>div,.thmap,.nanmap,.mapfig,.fig,.tradewrap .gapnum,.nolist li,.refs,.doe';
   const els=$$(sel).filter(e=>!e.closest('.hero'));
@@ -1070,6 +1075,49 @@ const show=()=>{const h=location.hash.slice(1);const k=h==='academic'||h.startsW
   $$('.gapnum b,.askbig b,.bstats b,.sc b,.minis b').forEach(b=>io2.observe(b));
   addEventListener('hashchange',()=>setTimeout(()=>{$$('main:not([hidden]) .ch').forEach(c=>{const r=c.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){c.querySelectorAll('.rv').forEach(x=>x.classList.add('in'));c.querySelectorAll('.pre').forEach(x=>x.classList.remove('pre'))}})},60));
  }}
+
+/* ===== paginate: split sections taller than the screen into extra screens ===== */
+{const SPLIT='.box,.doe,.pgrid,.sppg,.spp2,.two,.doeg,.gloss,.figs,.thgrid,.nangrid,.ours,.bstats,.qs,.obj,.factors,.gap,.poster';
+ let orig=null,made=[];
+ const restore=()=>{$$('section.ch>.wrap').forEach(w=>w.style.zoom='');if(!orig)return;orig.forEach(([c,kids])=>kids.forEach(k=>c.appendChild(k)));made.forEach(n=>n.remove());made=[];orig=null};
+ const remember=c=>{if(!orig)orig=[];if(!orig.some(o=>o[0]===c))orig.push([c,[...c.children]])};
+ const paginate=()=>{restore();
+  const main=$('main:not([hidden])');if(!main)return;const nav=($('.nav')?.offsetHeight)||60,avail=innerHeight-nav;
+  main.querySelectorAll(':scope > section.ch:not(.hero)').forEach(S=>{
+   if(S.offsetHeight<=avail*1.12)return;const wrap=S.querySelector(':scope > .wrap');if(!wrap)return;
+   const cs=getComputedStyle(S),pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);const room=avail-pad-8;
+   // build units: [node, container]
+   const units=[];const add=(c,depth)=>{[...c.children].forEach(ch=>{if(ch.matches('style,script'))return;const h=ch.getBoundingClientRect().height;
+     if(h>room&&depth<3&&ch.matches(SPLIT)&&ch.children.length>1){add(ch,depth+1)}else units.push([ch,c])})};
+   add(wrap,0);if(units.length<2)return;
+   const pages=[[]];let start=units[0][0].getBoundingClientRect().top;
+   const KN='.kick,h1,h2,h3,h4,.grp,.fth,.sppkey';
+   units.forEach(u=>{const r=u[0].getBoundingClientRect();let cur=pages[pages.length-1];
+     if(cur.length&&r.bottom-start>room&&r.top>start+2){const carry=[];while(cur.length>1&&cur[cur.length-1][0].matches(KN))carry.unshift(cur.pop());
+       if(cur.length===carry.length&&false){}pages.push(carry);cur=pages[pages.length-1];start=(carry[0]||u)[0].getBoundingClientRect().top}
+     cur.push(u)});
+   // a page made only of headings joins the next page
+   for(let i=0;i<pages.length-1;i++){if(pages[i].every(u=>u[0].matches(KN+',p,.note'))){pages[i+1]=pages[i].concat(pages[i+1]);pages.splice(i,1);i--}}
+   if(pages.length>1&&pages[pages.length-1].every(u=>u[0].matches(KN+',p,.note'))){const l=pages.pop();pages[pages.length-1]=pages[pages.length-1].concat(l)}
+   const ph=pg=>{const a=pg[0][0].getBoundingClientRect(),b=pg[pg.length-1][0].getBoundingClientRect();return Math.max(b.bottom,a.bottom)-a.top};
+   for(let again=true;again&&pages.length>1;){again=false;for(let i=0;i<pages.length;i++){if(ph(pages[i])<room*.22){if(i===0){pages[1]=pages[0].concat(pages[1])}else{pages[i-1]=pages[i-1].concat(pages[i])}pages.splice(i,1);again=true;break}}}
+   if(pages.length<2)return;
+   const kick=S.querySelector('.kick');let prev=S;
+   pages.slice(1).forEach((pg,pi)=>{const N=S.cloneNode(false);N.id=S.id+'-c'+(pi+1);N.classList.add('cont');const W=wrap.cloneNode(false);N.appendChild(W);
+     if(kick){const k=document.createElement('span');k.className='kick';k.style.cssText=kick.style.cssText;k.textContent=kick.textContent.trim()+(lang==='en'?' (cont.)':' (ต่อ)');W.appendChild(k)}
+     const clones=new Map();
+     pg.forEach(([node,c])=>{remember(c);let tgt=W;if(c!==wrap){if(!clones.has(c)){const cc=c.cloneNode(false);cc.removeAttribute('id');let anc=c.parentElement;W.appendChild(cc);clones.set(c,cc)}tgt=clones.get(c)}tgt.appendChild(node)});
+     remember(wrap);prev.after(N);prev=N;made.push(N)});
+  });
+  main.querySelectorAll(':scope > section.ch:not(.hero)').forEach(S=>{const w=S.querySelector(':scope > .wrap');if(!w)return;const cs=getComputedStyle(S),pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom),room=avail-pad-8,h=w.scrollHeight;
+    if(h>room){const f=Math.max(.72,room/h);if(f<.995)w.style.zoom=f.toFixed(3)}});
+  chaps.forEach(c=>io.unobserve(c));chaps=$$('main:not([hidden]) .ch');chaps.forEach(c=>io.observe(c));
+  $$('main:not([hidden]) .cont .rv').forEach(x=>{const r=x.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)x.classList.add('in')});upd()};
+ window.__pg=paginate;
+ let t;const later=(ms=60)=>{clearTimeout(t);t=setTimeout(paginate,ms)};
+ addEventListener('resize',()=>later(300));addEventListener('hashchange',()=>{restore();later(120)});
+ document.addEventListener('click',e=>{if(e.target.closest('#l-th,#l-en')){restore();later(120)}},true);
+ document.fonts&&document.fonts.ready.then(()=>later(200));addEventListener('load',()=>later(300));later(400);}
 addEventListener('hashchange',show);
 setLang(lang);show();
 }
